@@ -1,0 +1,2 @@
+# GM-MV-Ω v0.1
+Local use: `python3 render.py input.wav output.mp4` (NumPy, FFmpeg, PCM16 WAV). Optional third argument limits seconds. Standalone quine kernel, base-257 roundtrip, five-window RMS proxy optimization, mirrored waveform and temporal mixing. Full baseline without temporal mixing rendered locally; mixing variant smoke-tested for one second only. No source audio or output video committed. Not a full quine renderer or global aesthetic optimizer. No automatic workflow, deployment or publication.
