@@ -1,0 +1,12 @@
+{
+  "id": "ELAC-TM",
+  "version": "0.4",
+  "formula": "T_X=R_X o A; forall q in B: T_X(q) in B and V(T_X(q)) <= c V(q), 0<c<1",
+  "clinical_status": "unknown",
+  "model_scope": "finite deterministic abstraction; synthetic fixtures only",
+  "limitations": [
+    "no validated human transition model",
+    "no clinical ranking",
+    "no immortality inference"
+  ]
+}
