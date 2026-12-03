@@ -1,0 +1,39 @@
+{
+  "tests": [
+    "format and frame alignment; five non-silent stems",
+    "exact stem sum and instrumental difference",
+    "PCM non-clipping; EBU true-peak below zero",
+    "FLAC decoded PCM identical",
+    "MP3 decoded and compared",
+    "MIDI note and lyric events agree with score",
+    "byte-exact second render for PCM WAVs and MIDI",
+    "all lead vowel central-window FFT pitch errors under 42 cents"
+  ],
+  "sample_rate_hz": 32000,
+  "frames": 870613,
+  "seconds": 27.206656,
+  "channels": 2,
+  "rms_dbfs": -15.516,
+  "peak_dbfs": -1.938,
+  "ffmpeg_true_peak_dbtp": -1.9,
+  "ffmpeg_integrated_lufs": -12.6,
+  "max_vowel_pitch_error_cents": 11.83,
+  "mp3_decoded_rms_error_dbfs": -50.043,
+  "lead_syllables": 40,
+  "harmony_notes": 16,
+  "files_sha256": {
+    "stems/bass.wav": "ba46f2ac2b47a8bace9692e2382745c87844c717a3ead4ab5f578212bfab8569",
+    "stems/drums.wav": "2bdd09d16c8cd77d5abf339948bbbdf12800208b0cefb199e7195b3aa01bc3a9",
+    "stems/harmony.wav": "2ca7e5cc9725feb2c452cefd6714aaaa3de7880af25a53fbc29d51ac92f193af",
+    "stems/keys.wav": "63b778802be04d2f417209dda4f5ab0f4dce8d07eda0b22d3e196ae78f7d8f46",
+    "stems/lead.wav": "677916972a8f529a570ce90ef52d4037b512571cbc2ac728ef6c3c161cbc8e4c",
+    "the_bell_between_waves.flac": "f02f6a73ed40680054907dde992899064f4b9b7d8d85a5937ad35548d0ec5ad0",
+    "the_bell_between_waves.mid": "aa172396ee65d8cb836e0bea2b05975752781309515395b198cc6ec13c7704b7",
+    "the_bell_between_waves.mp3": "1390b03a0f4d29222f95693f8529b129b7acec235f59855547195b55b5a51848",
+    "the_bell_between_waves.wav": "70db2b4cd737611780e0bdee2e4a5adeedc4f5c0e49f31affc90f1a3fce9e4a1",
+    "the_bell_between_waves_instrumental.wav": "589d19afda4bebd17326b17c919946a9b31f6a7c38dabccc2c24b84ee29313bf"
+  },
+  "numpy": "2.3.5",
+  "python": "3.12.16",
+  "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers"
+}

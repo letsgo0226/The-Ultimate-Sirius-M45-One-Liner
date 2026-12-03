@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>EME / PMR 旋律閱讀室</title>
+<style>
+:root{color-scheme:dark;--paper:#14241e;--ink:#f3ead8;--moss:#b3cbb7;--line:#3d5849;--accent:#e6b878}
+*{box-sizing:border-box}
+body{background:#101a15;color:var(--ink);font:16px/1.6 system-ui,sans-serif;margin:0;padding:clamp(18px,6vw,64px) 16px}
+main{max-width:650px;margin:auto}
+.tag{color:var(--accent);font-size:.8rem;letter-spacing:.2em;font-weight:700}
+h1{font:700 clamp(2rem,8vw,3.2rem)/1.1 Georgia,serif;margin:.18em 0}
+p{color:var(--moss);margin:.4rem 0 1.2rem}
+section{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(15px,4vw,25px);margin:1rem 0}
+.top,.buttons,.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.top{justify-content:space-between}
+#timer{font:600 clamp(1.4rem,6vw,2.5rem) ui-monospace,monospace;color:var(--accent)}
+label{display:block}
+.row>label{flex:1;min-width:min(170px,100%);margin:.6rem 0}
+select,button,input[type=number]{font:inherit;border:1px solid var(--line);background:#1b3126;color:var(--ink);border-radius:9px;padding:.5rem;width:100%;min-height:44px;}
+input[type=range]{vertical-align:middle;max-width:100%;accent-color:var(--accent)}
+input[type=file]{font:inherit;width:100%}
+.buttons>*{flex:1;width:auto;min-width:80px}
+button{cursor:pointer;font-weight:700}
+button:disabled{opacity:.5;cursor:default}
+#start:not(:disabled){background:var(--accent);color:#1a1e17}
+details summary{cursor:pointer;color:var(--accent)}
+small{color:var(--moss)}
+</style>
+</head>
+<body><main>
+<div class="tag">ARA MUSIC Ω　/　PMR</div>
+<h1>旋律閱讀室</h1>
+<p>把文本留給自己。旋律只在你按下開始時響起。</p>
+<section>
+  <div class="top"><span id="state" role="status" aria-live="polite">尚未播放</span><time id="timer" aria-label="剩餘時間">0:00</time></div>
+  <div class="row">
+    <label>聲音條件<select id="mode"><option value="silent">靜默</option><option value="instrumental" selected>柔和器樂</option><option value="hum">無詞合成吟唱</option><option value="lyrics">歌詞音樂（本機檔案）</option></select></label>
+    <label>閱讀活動<select id="activity"><option value="argument" selected>論證重構</option><option value="clarify">釐清字句</option><option value="reflect">跨文本反思</option></select></label>
+    <label>器樂色彩<select id="style"><option value="felt">毛氈鍵盤</option><option value="glass">玻璃鈴音</option><option value="warm">暖弦音色</option></select></label>
+  </div>
+  <div class="buttons"><button id="start">開始</button><button id="pause" disabled>暫停</button><button id="stop" disabled>停止</button></div>
+  <div class="row">
+    <label>音量 <input id="volume" type="range" min="0" max="100" value="27"></label>
+    <label><input type="checkbox" id="mute"> 靜音（保留計時）</label>
+  </div>
+</section>
+<section><details open><summary>時長與本機素材</summary>
+  <div class="row">
+    <label>樂句構造<select id="form"><option value="free">自由樂句</option><option value="eme">EME 質數場</option><option value="uto">UTO 呼應（新適配）</option></select></label>
+    <label>分鐘（1–40）<input id="minutes" type="number" min="1" max="40" value="20"></label>
+    <label>重現種子<input id="seed" type="number" step="1" value="444"></label>
+  </div>
+  <label>歌詞音樂檔（選用）<input id="clip" type="file" accept="audio/*"></label>
+  <p><small>已排入樂句／音軌次數：<span id="count">0</span>。不存取書籍，不儲存閱讀紀錄。切到背景時暫停；不保證鎖屏播放。音色和吟唱皆為本機合成，歌詞模式只播放你選的檔案。</small></p>
+</details></section>
+</main>
+<script>
+/* PMR: original local deterministic procedural score and oscillator renderer. */
+(function(root){
+  "use strict";
+  const SR=24000, FADE=0.7, K=8, TAU=2*Math.PI;
+  const styleRoots={felt:50,glass:55,warm:48};
+  const chords=[[0,4,7],[5,9,12],[9,12,16],[7,11,14]];
+  const scale=[0,2,4,7,9,12,14];
+  function rng(seed){
+    let a=seed>>>0;
+    return ()=>{a=(a+0x6d2b79f5)|0;let z=Math.imul(a^(a>>>15),1|a);
+      z^=z+Math.imul(z^(z>>>7),61|z);return ((z^(z>>>14))>>>0)/4294967296;};
+  }
+  function next(seed,index,recent,preferences) {
+    if(!Number.isSafeInteger(seed)||!Number.isSafeInteger(index)||index<0||
+       !Object.hasOwn(styleRoots,preferences.style)||
+       !['clarify','argument','reflect'].includes(preferences.activity)||
+       !['silent','instrumental','hum'].includes(preferences.mode))
+      throw new Error("invalid score input");
+    recent=recent.slice(-K);
+    const {style,activity,mode,form='free'}=preferences;
+    if(!['free','uto'].includes(form))throw new Error('invalid form');
+    const tempo={clarify:73,argument:62,reflect:67}[activity];
+    const rnd=rng(seed^Math.imul(index+1,0x9e3779b1));
+    const motif=Array.from({length:8},()=>Math.floor(rnd()*scale.length));
+    const selected=activity==="argument"?[0,2,4,6]:[0,1,2,3,4,5,6,7];
+    const second=selected[1], firstValue=motif[0];
+    const tonic=styleRoots[style];
+    const utoDegrees=[0,3,5,0], utoScale=[0,2,4,5,7,9,11], response=[0,2,4,1,3,5,6];
+    const diatonic=d=>utoScale[d%7]+12*Math.floor(d/7);
+    const pitch=(bar,j)=>{
+      const idx=bar*2+j, v=motif[idx];
+      if(form==="free")return tonic+12+scale[v];
+      if(bar===3&&j===(activity==="argument"?0:1))return tonic+12;
+      const d=utoDegrees[bar]+(bar%2===0?motif[j]:response[v]);
+      return tonic+12+diatonic(d);
+    };
+    const vary=form==="uto"?2:second;
+    const varyingValue=motif[vary];
+    let signature;
+    for(let attempt=0;attempt<=K;attempt++){
+      motif[0]=(firstValue+attempt%7)%7;
+      motif[vary]=(varyingValue+Math.floor(attempt/7))%7;
+      signature=selected.map(i=>pitch(Math.floor(i/2),i%2)-12).join(",");
+      if(!recent.includes(signature))break;
+    }
+    if(recent.includes(signature)) throw new Error("finite novelty guard exhausted");
+    const shift=Math.floor(rnd()*3), notes=[];
+    for(let bar=0;bar<4;bar++){
+      const d=utoDegrees[bar];
+      const ch=form==="uto"?[diatonic(d),diatonic(d+2),diatonic(d+4)]:chords[(bar+shift)%4];
+      notes.push([bar*4,3.66,tonic+ch[0]-12,0.098,"bass"]);
+      for(let j=0;j<3;j++)notes.push([4*bar+j*.36,3.40-j*.36,tonic+ch[j],.046,"pad"]);
+      const count=activity==='argument'?1:2;
+      for(let j=0;j<count;j++){
+        notes.push([4*bar+.8+1.65*j,1.47,pitch(bar,j),j?.065:.090,"lead"]);
+      }
+      if(mode==="hum"&&bar!==0)
+        notes.push([4*bar+1.05,2.38,tonic+ch[(bar+1)%3]+12,.048,"hum"]);
+    }
+    return {key:signature,recent:[...recent,signature].slice(-K),tempo,style,mode,activity,form,
+            index,seconds:16*60/tempo,notes:mode==="silent"?[]:notes};
+  }
+  function render(p,sr=SR) {
+    const out=new Float32Array(Math.ceil(p.seconds*sr));
+    const harmonics={felt:[1,.28,.10,.046],glass:[1,.16,.31,.078],warm:[1,.34,.15,.055]}[p.style];
+    for(const [at,beats,midi,gain,role] of p.notes){
+      const start=Math.round(at*60/p.tempo*sr), len=Math.min(Math.ceil(beats*60/p.tempo*sr),out.length-start);
+      const w=TAU*440*Math.pow(2,(midi-69)/12)/sr;
+      const voice=role==="hum", attack=voice?.18:role==="lead"?.06:.16, rel=voice?.25:.32;
+      for(let i=0;i<len;i++){
+        const t=i/sr, env=Math.min(1,t/attack,(len-1-i)/sr/rel);
+        if(env<=0)continue;
+        let ph=w*i;
+        if(voice)ph+=.19*Math.sin(TAU*4.7*t);
+        const o=voice ? Math.sin(ph)*.69+Math.sin(2*ph)*.26+Math.sin(3*ph)*.17+Math.sin(4*ph)*.08
+          : role==="bass" ? Math.sin(ph)+.12*Math.sin(2*ph)
+          : harmonics.reduce((sum,h,j)=>sum+h*Math.sin((j+1)*ph),0);
+        const decay=role==="lead"?Math.exp(-1.55*t):1;
+        out[start+i]+=gain*env*decay*o;
+      }
+    }
+    return out;
+  }
+  function spec(p) {
+    return {L:null,M:p.notes.filter(x=>x[4]==="lead"),H:p.notes.filter(x=>x[4]==="pad"),
+      R:{bpm:p.tempo,beats:16},I:{style:p.style,bass:"sine"},V:{mode:p.mode,notes:p.notes.filter(x=>x[4]==="hum")},
+      A:{activity:p.activity,form:p.form,index:p.index,bass:p.notes.filter(x=>x[4]==="bass")},
+      X:{sample_rate:SR,transition_seconds:FADE,renderer:"pmr-engine/1"}};
+  }
+  const api={next,render,spec,SR,FADE,K};
+  if(typeof module!=="undefined"&&module.exports)module.exports=api;
+  else root.PMR=api;
+})(globalThis);
+
+(function(root){
+"use strict";
+function primes(N){
+  if(!Number.isSafeInteger(N)||N<0||N>64)throw new RangeError("0 <= N <= 64");
+  const p=[];
+  for(let j=2;p.length<N;j++)
+    if(p.every(k=>k*k>j||j%k!==0))p.push(j);
+  return p;
+}
+const ps=primes(64);
+function field(t,N=16){
+  if(!Number.isFinite(t)||Math.abs(t)>1e6||!Number.isSafeInteger(N)||N<0||N>64)throw new RangeError("field input");
+  let re=0,im=0;
+  for(let k=0;k<N;k++){
+    const phase=(t*Math.sqrt(ps[k]))%1;
+    const a=2**(-k-1),x=2*Math.PI*phase;
+    re+=a*Math.cos(x);im+=a*Math.sin(x);
+  }
+  return {re,im,tail:2**(-N)};
+}
+const api={field,primes};
+if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.EMEField=api;
+})(globalThis);
+
+/* EME adapter: PMR's existing rules remain the default, unchanged. */
+(function(root){
+"use strict";
+const hasNode=typeof module!=="undefined"&&module.exports;
+const base=hasNode?require("../pmr/pmr-engine.js"):root.PMR;
+const {field}=hasNode?require("./field.js"):root.EMEField;
+const N=16, MAX_INDEX=10000, degrees=[0,2,4,7,9,12,14];
+const tonic={felt:62,glass:67,warm:60};
+const q=(x,n)=>Math.min(n-1,Math.max(0,Math.floor((x+1)*n/2)));
+function next(seed,index,recent,options){
+  if(options.form!=="eme")return base.next(seed,index,recent,options);
+  if(!Number.isSafeInteger(index)||index<0||index>MAX_INDEX)throw new RangeError("EME index limit: 10000");
+  if(!Array.isArray(recent))throw new TypeError("recent motifs");
+  const t=((seed>>>0)%1537+17*index)/31, a=field(t,N);
+  const s=(seed^Math.imul(1+q(a.im,127),0x2392))>>>0;
+  const p=base.next(s,index,[],{...options,form:"free"});
+  const notes=p.notes.filter(n=>n[4]==="lead");
+  const phases=notes.map((_,j)=>field(t+(j+1)*3/53,N));
+  const offsets=phases.map(x=>q(x.re,7));
+  const ai=offsets[0]??0,bi=offsets[1]??0;
+  let key="";
+  if(notes.length)for(let k=0;k<=base.K;k++){
+    offsets[0]=(ai+k%7)%7;offsets[1]=(bi+Math.floor(k/7))%7;
+    key=offsets.map(x=>tonic[p.style]+degrees[x]-12).join(",");
+    if(!recent.slice(-base.K).includes(key))break;
+  }
+  if(notes.length&&recent.slice(-base.K).includes(key))throw new Error("EME novelty guard");
+  notes.forEach((n,j)=>{n[2]=tonic[p.style]+degrees[offsets[j]];
+                       n[3]=0.047+(phases[j].im+1)*0.022;});
+  const bpm=p.tempo+q(a.re,7)-3;
+  return {...p,tempo:bpm,seconds:16*60/bpm,form:"eme",key,
+          recent:[...recent.slice(1-base.K),key],eme:{N,index,time:[((seed>>>0)%1537+17*index),31]}};
+}
+function spec(p){
+  const w=base.spec(p);
+  if(p.form==="eme")w.A.eme=p.eme;
+  return w;
+}
+function restore(seed,index,options){
+  if(!Number.isSafeInteger(index)||index<0||index>MAX_INDEX)throw new RangeError("checkpoint index");
+  let ring=[];
+  for(let j=0;j<index;j++)ring=next(seed,j,ring,options).recent;
+  return next(seed,index,ring,options);
+}
+const api={...base,next,spec,restore,N,MAX_INDEX};
+if(hasNode)module.exports=api;else root.PMR=api;
+})(globalThis);
+
+"use strict";
+const $=id=>document.getElementById(id);
+let ctx,master,srcs=new Set(),loop,busy=false,runToken=0,endAt=0,suggestAt=0,fadeIn=false,idx=0,recent=[],n=0,seed=444,lyricsBuffer=null,lyricsFile=null,st="idle",err="";
+function paint() {
+  const map={idle:"尚未播放",playing:"進行中",paused:"已暫停",done:"已停止"};
+  $("state").textContent=err || map[st];
+  $("state").dataset.state=st;
+  $("start").disabled=busy||st==="playing"||st==="paused";
+  $("pause").disabled=busy||(st!=="playing"&&st!=="paused");
+  $("pause").textContent=st==="paused"?"恢復":"暫停";
+  $("stop").disabled=st==="idle"||st==="done";
+  $("mute").setAttribute("aria-pressed",$("mute").checked?"true":"false");
+  $("minutes").disabled=st==="playing"||st==="paused";
+  $("seed").disabled=$("minutes").disabled;
+  $("count").textContent=String(n);
+  const total=(st==="playing"||st==="paused")?Math.max(0,Math.ceil(endAt-ctx.currentTime)):0;
+  $("timer").textContent=Math.floor(total/60)+":"+String(total%60).padStart(2,"0");
+}
+function preference(){return {mode:$("mode").value,style:$("style").value,form:$("form").value,activity:$("activity").value};}
+function level(wait=0.025){
+  if(!master)return;
+  const value=$("mute").checked?0:Number($("volume").value)/100;
+  master.gain.cancelScheduledValues(ctx.currentTime);
+  master.gain.setTargetAtTime(value,ctx.currentTime,wait);
+}
+function silenceSources(delay=0) {
+  if(!ctx)return;
+  for(const pair of srcs) {
+    const t=ctx.currentTime;
+    try{
+      if(delay){
+        pair.g.gain.cancelScheduledValues(t);
+        pair.g.gain.setTargetAtTime(0,t,0.012);
+      }
+      pair.s.stop(t+delay);
+    }catch{}
+  }
+}
+function stop() {
+  ++runToken;clearInterval(loop);
+  const old=ctx, fade=st==="playing"?.055:0;
+  silenceSources(fade);
+  srcs.clear();ctx=null;master=null;lyricsBuffer=null;
+  if(old)setTimeout(()=>{old.close().catch(()=>{});},Math.ceil(1000*fade)+15);
+  st="done";busy=false;err="";paint();
+}
+async function configureLyrics(token) {
+  if(!lyricsFile)throw new Error("請先選擇本機的歌詞音樂檔；此檔不會上傳。");
+  if(!lyricsBuffer){
+    const f=lyricsFile;
+    const b=await ctx.decodeAudioData(await f.arrayBuffer());
+    if(token!==runToken||f!==lyricsFile)return false;
+    if(b.duration>720||b.duration<0.15)throw new Error("請選擇 0.15 秒至 12 分鐘的音檔。");
+    lyricsBuffer=b;
+  }
+  return token===runToken;
+}
+function connect(buffer,when,overlap,loopIt=false) {
+  if(when>=endAt)return;
+  const s=ctx.createBufferSource(),g=ctx.createGain();
+  s.buffer=buffer;s.loop=loopIt;s.connect(g);g.connect(master);
+  const until=Math.min(endAt,loopIt?endAt:when+buffer.duration);
+  const fadeEnd=when+Math.min((until-when)/2,overlap),tail=Math.max(fadeEnd,until-(loopIt?.10:PMR.FADE));
+  g.gain.setValueAtTime(overlap?0:1,when);
+  if(overlap)g.gain.linearRampToValueAtTime(1,fadeEnd);
+  if(tail<until){g.gain.setValueAtTime(1,tail);g.gain.linearRampToValueAtTime(0,until);}
+  const pair={s,g};srcs.add(pair);
+  s.onended=()=>{srcs.delete(pair);s.disconnect();g.disconnect();};
+  s.start(when);s.stop(until);
+}
+function tick(){
+  if(st!=="playing"||busy)return;
+  if(ctx.currentTime>=endAt){stop();return;}
+  const mode=$("mode").value;
+  if(ctx.currentTime+1.25>=suggestAt&&suggestAt<endAt){
+    const when=Math.max(suggestAt,ctx.currentTime+.075);
+    if(mode==="lyrics"){
+      if(lyricsBuffer){connect(lyricsBuffer,when,.10,true);n++;}
+      suggestAt=endAt;
+    }else if(mode==="silent"){suggestAt=endAt;}
+    else{
+      try {
+        const p=PMR.next(seed,idx++,recent,preference());
+        recent=p.recent;
+        const samples=PMR.render(p);
+        const buffer=ctx.createBuffer(1,samples.length,PMR.SR);
+        buffer.copyToChannel(samples,0);
+        const scheduled=Math.max(when,ctx.currentTime+.035);
+        connect(buffer,scheduled,fadeIn?PMR.FADE:.12);
+        fadeIn=true;suggestAt=scheduled+buffer.duration-PMR.FADE;n++;
+      } catch(e){stop();err=e.message;}
+    }
+  }
+  paint();
+}
+async function switchMode(){
+  if(st!=="playing"&&st!=="paused")return;
+  const token=++runToken;
+  busy=true;err="";
+  silenceSources(st==="playing"?.055:0);fadeIn=false;
+  paint();
+  try{
+    if($("mode").value==="lyrics"&&!await configureLyrics(token))return;
+    if(token!==runToken)return;
+    suggestAt=ctx.currentTime+.12;
+  }catch(e){
+    if(token===runToken){err=e.message;suggestAt=endAt;}
+  }finally{if(token===runToken){busy=false;paint();tick();}}
+}
+async function start(){
+  let token;
+  try{
+    const minutes=Number($("minutes").value);
+    seed=Number($("seed").value);
+    if(!Number.isFinite(minutes)||minutes<1||minutes>40||!Number.isSafeInteger(seed))
+      throw new Error("時間請選 1 至 40 分鐘；種子填整數。");
+    token=++runToken;err="";busy=true;paint();
+    if(!ctx){
+      const AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC)throw new Error("這個瀏覽器不支援 Web Audio。");
+      ctx=new AC();
+      master=ctx.createGain();
+      master.connect(ctx.destination);level();
+    }
+    await ctx.resume();
+    if(token!==runToken)return;
+    if($("mode").value==="lyrics"&&!await configureLyrics(token))return;
+    if(token!==runToken)return;
+    endAt=ctx.currentTime+minutes*60;
+    suggestAt=ctx.currentTime+.12;
+    idx=0;recent=[];n=0;fadeIn=false;st="playing";
+    clearInterval(loop);loop=setInterval(tick,230);
+  }catch(e){err=e.message;}
+  finally{if(token===runToken||token===undefined){busy=false;paint();tick();}}
+}
+async function pause(){
+  if(st==="playing"){
+    st="paused";paint();
+    try{await ctx.suspend();}catch(e){stop();err=e.message;paint();}
+  }else if(st==="paused"){
+    try{await ctx.resume();if(st!=="paused")return;st="playing";err="";paint();tick();}
+    catch(e){err=e.message;paint();}
+  }
+}
+$("start").onclick=start;
+$("pause").onclick=pause;
+$("stop").onclick=stop;
+$("mute").onchange=()=>{level();paint();};
+$("volume").oninput=()=>level();
+$("mode").onchange=switchMode;
+$("clip").onchange=e=>{
+  const f=e.target.files[0];
+  if(f&&f.size>12_000_000){e.target.value="";err="本機音檔上限 12 MB。";paint();return;}
+  lyricsFile=f;lyricsBuffer=null;
+  if($("mode").value==="lyrics")switchMode();
+};
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&st==="playing")pause();});
+window.addEventListener("pagehide",()=>{if(st==="playing"||st==="paused")stop();});
+paint();
+
+</script>
+</body>
+</html>
