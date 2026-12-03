@@ -1,0 +1,14 @@
+{
+  "id": "ELAC",
+  "version": "0.3",
+  "formula": "exists X in F: d(S_X(t),H) -> 0 as t -> infinity",
+  "lyapunov": "V>=0; dV/dt<0 outside H in specified model and basin; invariance and robustness separately required",
+  "status": "?",
+  "priority": "finite-horizon human functional outcomes and safety before model extrapolation",
+  "gaps": [
+    "no validated whole-body attractor model",
+    "no established safe combination",
+    "finite evidence cannot prove asymptotic convergence"
+  ],
+  "not_implied": "ELMSC or immortality"
+}
