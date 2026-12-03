@@ -1,0 +1,29 @@
+name: GM-LIFE ELAC and ELMSC research
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 4 * * 1'
+permissions:
+  contents: read
+concurrency:
+  group: gm-life-research
+  cancel-in-progress: false
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s research/gm-life
+      - run: python3 research/gm-life/search.py
+      - run: python3 research/gm-life/exact.py > gm-life-results/exact-synthetic.json
+      - run: python3 research/gm-life/elac_tm.py > gm-life-results/synthetic-model.json
+      - run: python3 research/gm-life/verify_elac.py gm-life-results/report.json
+      - run: python3 research/gm-life/replay_evidence.py gm-life-results
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: gm-life-evidence
+          path: gm-life-results/
+          retention-days: 7

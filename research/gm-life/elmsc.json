@@ -1,0 +1,16 @@
+{
+  "id": "ELMSC",
+  "version": "0.2",
+  "formula": "exists X in F: forall t >= 0, S_X(t) in H",
+  "objective": "argmin |X| subject to X in F and L(X)",
+  "status": "?",
+  "scope": "human biological aging; not all-cause immortality",
+  "requirements": [
+    "defined population and initial state",
+    "validated health set H",
+    "safe feasible interventions F",
+    "long-term clinical outcomes",
+    "interaction and adverse-event evidence"
+  ],
+  "rule": "Finite observations cannot establish infinite-time sufficiency; bounded search failure cannot refute unrestricted ELMSC."
+}

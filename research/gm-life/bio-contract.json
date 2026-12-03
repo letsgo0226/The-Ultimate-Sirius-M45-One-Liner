@@ -1,0 +1,12 @@
+{
+  "status": "unknown",
+  "required": [
+    "population",
+    "comparator",
+    "functional_outcomes",
+    "adverse_events",
+    "followup",
+    "external_validation"
+  ],
+  "rule": "No synthetic transition model may be treated as human evidence."
+}
