@@ -10,7 +10,7 @@ def verify(model):
         raise ValueError("invalid domain")
     if any(x<0 for x in v.values()) or {k for k,x in v.items() if x==0}!=h:
         raise ValueError("invalid health function")
-    gaps=[q for q in v if t[q] not in v or v[t[q]]>c*v[q]]
+    gaps=[q for q in sorted(v) if t[q] not in v or v[t[q]]>c*v[q]]
     return {"model_verified":not gaps,"counterexamples":gaps,"clinical_status":"unknown","scope":"supplied finite deterministic model only"}
 if __name__=="__main__":
     print(json.dumps(verify({"V":{"healthy":0,"damage":1},"T":{"healthy":"healthy","damage":"healthy"},"H":["healthy"],"c":"1/2"})))

@@ -21,6 +21,7 @@ jobs:
       - run: python3 research/gm-life/exact.py > gm-life-results/exact-synthetic.json
       - run: python3 research/gm-life/elac_tm.py > gm-life-results/synthetic-model.json
       - run: python3 research/gm-life/verify_elac.py gm-life-results/report.json
+      - run: python3 research/gm-life/replay_evidence.py gm-life-results
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: gm-life-evidence
