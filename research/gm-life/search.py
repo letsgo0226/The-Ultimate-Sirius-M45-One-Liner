@@ -7,6 +7,11 @@ G='(GlyNAC OR (glycine AND (acetylcysteine OR NAC)))'
 E='(ergothioneine OR L-ergothioneine)'
 QUERIES={"combined":G+" AND "+E,"glynac":G,"et":E,
          "safety": "("+G+" OR "+E+") AND (safety OR adverse effects)"}
+QUERIES.update({
+    "lifestyle": "(healthy aging OR healthspan) AND (exercise OR sleep OR diet) AND (randomized controlled trial OR systematic review)",
+    "combination": "(aging OR healthspan) AND (multicomponent OR factorial OR combined intervention) AND (nutrition OR lifestyle)",
+    "clinical": "(aging OR healthspan) AND (mortality OR frailty OR physical function) AND (randomized controlled trial OR systematic review)"
+})
 BASE="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
 def request(endpoint, **params):
     time.sleep(.4)
@@ -49,6 +54,9 @@ def run():
             rows=parse(xml)
             if set(rows)!=set(ids): raise ValueError("incomplete fetch")
             report["records"].update(rows)
+    report["elmsc"]=json.loads(Path(__file__).with_name("elmsc.json").read_text())
+    report["elmsc"]["status"]="?"
+    report["elmsc"]["gaps"]=["infinite horizon unverified","safe feasible set not established","no validated whole-body model","candidate sufficiency not established"]
     report["direct_comparison_candidates"]=report["queries"]["combined"]["ids"]
     report["status"]="manual_review_required"
     (out/"report.json").write_text(json.dumps(report,indent=2,ensure_ascii=False))
