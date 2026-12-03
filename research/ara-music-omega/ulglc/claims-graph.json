@@ -1,0 +1,19 @@
+{
+  "scope": "哲學論證地圖；沒有宣稱解碼 777ALAJE、物理機制或重建導演原意。",
+  "nodes": [
+    {"id":"T1","status":"official-title","topic":"愛是否能解決一切","source":"https://www.lightloveharmony.com/alaje-the-pleiadian---movies.html"},
+    {"id":"V15","status":"official-thumbnail-only","topic":"雙蛇杖與麥田圖案並置","source":"https://i.ytimg.com/vi/oiSkrxINkHA/mqdefault.jpg"},
+    {"id":"C","status":"historical-object","topic":"古典赫耳墨斯的使者杖","source":"https://www.metmuseum.org/art/collection/search/255934"},
+    {"id":"P","status":"classical-text","topic":"《美諾》80d–86c：探究悖論、回憶與引導幾何","source":"https://moderntranslationproject.com/plato/meno/lamb/text/"},
+    {"id":"R","status":"own-logical-reconstruction","topic":"動機、實行的手段、結果需分開"},
+    {"id":"H","status":"own-mathematical-analogy","topic":"共同不動規則容許互補聲部與多樣作品"},
+    {"id":"F","status":"unverified-hypotheses","topic":"跨時間資訊、阿卡莎紀錄、超自然物理頻率"},
+    {"id":"M26","status":"verified-creator-metadata","topic":"Stream of Light 被作者列為第 26 集配樂","source":"https://www.youtube.com/watch?v=eBrGUBLh88I"}
+  ],
+  "edges": [
+    {"source":"T1","target":"R","relation":"可作規範性詮釋，不蘊涵全稱因果"},
+    {"source":"C","target":"V15","relation":"古典圖像可提供對照，不驗證現代物理主張"},
+    {"source":"V15","target":"H","relation":"研究者的比喻連結，不宣稱原作者採用此算子"},
+    {"source":"P","target":"F","relation":"可作哲學對話，古典文本不構成跨時間實證"}
+  ]
+}

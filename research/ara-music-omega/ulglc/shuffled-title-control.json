@@ -1,0 +1,261 @@
+{
+  "rows": [
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      1
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      0,
+      1
+    ],
+    [
+      1,
+      0,
+      0
+    ]
+  ],
+  "certificate": {
+    "kind": "metadata-mdl-v1",
+    "digest": "42ccdace14ca353d9c66a61100cb9b72732b6da81edaffb538a7a0df0ae8be40",
+    "split": 21,
+    "tested": 589,
+    "minimum_bits": 63,
+    "winners": [
+      {
+        "model": "constant",
+        "theta": [
+          0,
+          0,
+          0
+        ],
+        "law_bits": 3,
+        "parameter_bits": 3,
+        "training_residual_bits": 57,
+        "holdout_residual_bits": 19,
+        "training_total_bits": 63
+      },
+      {
+        "model": "constant",
+        "theta": [
+          0,
+          0,
+          1
+        ],
+        "law_bits": 3,
+        "parameter_bits": 3,
+        "training_residual_bits": 57,
+        "holdout_residual_bits": 19,
+        "training_total_bits": 63
+      },
+      {
+        "model": "constant",
+        "theta": [
+          0,
+          1,
+          0
+        ],
+        "law_bits": 3,
+        "parameter_bits": 3,
+        "training_residual_bits": 57,
+        "holdout_residual_bits": 19,
+        "training_total_bits": 63
+      },
+      {
+        "model": "constant",
+        "theta": [
+          0,
+          1,
+          1
+        ],
+        "law_bits": 3,
+        "parameter_bits": 3,
+        "training_residual_bits": 57,
+        "holdout_residual_bits": 19,
+        "training_total_bits": 63
+      },
+      {
+        "model": "constant",
+        "theta": [
+          1,
+          0,
+          0
+        ],
+        "law_bits": 3,
+        "parameter_bits": 3,
+        "training_residual_bits": 57,
+        "holdout_residual_bits": 19,
+        "training_total_bits": 63
+      },
+      {
+        "model": "constant",
+        "theta": [
+          1,
+          0,
+          1
+        ],
+        "law_bits": 3,
+        "parameter_bits": 3,
+        "training_residual_bits": 57,
+        "holdout_residual_bits": 19,
+        "training_total_bits": 63
+      },
+      {
+        "model": "constant",
+        "theta": [
+          1,
+          1,
+          0
+        ],
+        "law_bits": 3,
+        "parameter_bits": 3,
+        "training_residual_bits": 57,
+        "holdout_residual_bits": 19,
+        "training_total_bits": 63
+      },
+      {
+        "model": "constant",
+        "theta": [
+          1,
+          1,
+          1
+        ],
+        "law_bits": 3,
+        "parameter_bits": 3,
+        "training_residual_bits": 57,
+        "holdout_residual_bits": 19,
+        "training_total_bits": 63
+      }
+    ],
+    "literal": {
+      "model": "literal",
+      "theta": [],
+      "law_bits": 3,
+      "parameter_bits": 0,
+      "training_residual_bits": 63,
+      "holdout_residual_bits": 18,
+      "training_total_bits": 66
+    }
+  }
+}
