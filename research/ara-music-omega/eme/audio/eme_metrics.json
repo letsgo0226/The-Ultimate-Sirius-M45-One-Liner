@@ -1,0 +1,19 @@
+{
+  "input_grid": "t_j=j/11+1/19",
+  "finite_terms": 16,
+  "complex_tail_bound": 1.52587890625e-05,
+  "max_exported_trace_component_error_vs_independent_real_sum": 4.916622664552506e-13,
+  "ablation": "set phasor control to zero; all remaining generator rules and audio RNG fixed",
+  "changed_bars_or_notes": {
+    "chord": 13,
+    "keyboard_steps": 7,
+    "velocity_milli": 14,
+    "bass_span": 9,
+    "pitch": 37,
+    "dur_steps": 23
+  },
+  "score_sha256": "7e519e1129129c6afe6f07f3e115fc5ba94350873f44a8ea718087f58e0ecdf0",
+  "normal_pcm_wav_sha256": "70db2b4cd737611780e0bdee2e4a5adeedc4f5c0e49f31affc90f1a3fce9e4a1",
+  "zero_control_pcm_wav_sha256": "2290d8c9d8ec10256276f91967fe513541e8091fbd740798a0b8f3f5c9cfb370",
+  "claim_scope": "finite controlled ablation, not a quality or infinite convergence test"
+}
