@@ -1,0 +1,512 @@
+{
+  "manifest": [
+    {
+      "SOURCE": "https://www.youtube.com/watch?v=XtgmjjZdeak",
+      "VERSION": "ULGLC PR88 metadata snapshot",
+      "TIMESTAMP": "2010-10-06T18:13:02-07:00",
+      "MODALITY": "PUBLIC_METADATA",
+      "CLAIM": "official catalogue episode 1",
+      "EVIDENCE": [
+        "creator_page_public_embed",
+        "YouTube_public_oEmbed",
+        "YouTube_public_watch_page_metadata"
+      ],
+      "UNCERTAINTY": [
+        "NO_FULL_AV",
+        "NO_VERIFIED_TRANSCRIPT",
+        "NO_SEGMENT_TIME"
+      ],
+      "RIGHTS": "citation only; no media copied"
+    },
+    {
+      "SOURCE": "https://www.youtube.com/watch?v=Zq0oUNnEpmA",
+      "VERSION": "ULGLC PR88 metadata snapshot",
+      "TIMESTAMP": "2010-10-06T18:34:34-07:00",
+      "MODALITY": "PUBLIC_METADATA",
+      "CLAIM": "official catalogue episode 2",
+      "EVIDENCE": [
+        "creator_page_public_embed",
+        "YouTube_public_oEmbed",
+        "YouTube_public_watch_page_metadata"
+      ],
+      "UNCERTAINTY": [
+        "NO_FULL_AV",
+        "NO_VERIFIED_TRANSCRIPT",
+        "NO_SEGMENT_TIME"
+      ],
+      "RIGHTS": "citation only; no media copied"
+    },
+    {
+      "SOURCE": "https://www.youtube.com/watch?v=3de9gabHcJU",
+      "VERSION": "ULGLC PR88 metadata snapshot",
+      "TIMESTAMP": "2010-10-06T18:57:29-07:00",
+      "MODALITY": "PUBLIC_METADATA",
+      "CLAIM": "official catalogue episode 3",
+      "EVIDENCE": [
+        "creator_page_public_embed",
+        "YouTube_public_oEmbed",
+        "YouTube_public_watch_page_metadata"
+      ],
+      "UNCERTAINTY": [
+        "NO_FULL_AV",
+        "NO_VERIFIED_TRANSCRIPT",
+        "NO_SEGMENT_TIME"
+      ],
+      "RIGHTS": "citation only; no media copied"
+    },
+    {
+      "SOURCE": "https://www.youtube.com/watch?v=eKncH1M1hU0",
+      "VERSION": "ULGLC PR88 metadata snapshot",
+      "TIMESTAMP": "2012-01-30T05:35:59-08:00",
+      "MODALITY": "PUBLIC_METADATA",
+      "CLAIM": "official catalogue episode 4",
+      "EVIDENCE": [
+        "creator_page_public_embed",
+        "YouTube_public_oEmbed",
+        "YouTube_public_watch_page_metadata"
+      ],
+      "UNCERTAINTY": [
+        "NO_FULL_AV",
+        "NO_VERIFIED_TRANSCRIPT",
+        "NO_SEGMENT_TIME"
+      ],
+      "RIGHTS": "citation only; no media copied"
+    },
+    {
+      "SOURCE": "https://www.youtube.com/watch?v=o4r5dSBW4pk",
+      "VERSION": "ULGLC PR88 metadata snapshot",
+      "TIMESTAMP": "2012-01-30T13:59:14-08:00",
+      "MODALITY": "PUBLIC_METADATA",
+      "CLAIM": "official catalogue episode 5",
+      "EVIDENCE": [
+        "creator_page_public_embed",
+        "YouTube_public_oEmbed",
+        "YouTube_public_watch_page_metadata"
+      ],
+      "UNCERTAINTY": [
+        "NO_FULL_AV",
+        "NO_VERIFIED_TRANSCRIPT",
+        "NO_SEGMENT_TIME"
+      ],
+      "RIGHTS": "citation only; no media copied"
+    },
+    {
+      "SOURCE": "https://www.youtube.com/watch?v=k8xJ46QtHGQ",
+      "VERSION": "ULGLC PR88 metadata snapshot",
+      "TIMESTAMP": "2018-03-22T16:41:44-07:00",
+      "MODALITY": "PUBLIC_METADATA",
+      "CLAIM": "official catalogue episode 6",
+      "EVIDENCE": [
+        "creator_page_public_embed",
+        "YouTube_public_oEmbed",
+        "YouTube_public_watch_page_metadata"
+      ],
+      "UNCERTAINTY": [
+        "NO_FULL_AV",
+        "NO_VERIFIED_TRANSCRIPT",
+        "NO_SEGMENT_TIME"
+      ],
+      "RIGHTS": "citation only; no media copied"
+    },
+    {
+      "SOURCE": "https://www.youtube.com/watch?v=7Wa1d89snUU",
+      "VERSION": "ULGLC PR88 metadata snapshot",
+      "TIMESTAMP": "2018-03-22T16:52:41-07:00",
+      "MODALITY": "PUBLIC_METADATA",
+      "CLAIM": "official catalogue episode 7",
+      "EVIDENCE": [
+        "creator_page_public_embed",
+        "YouTube_public_oEmbed",
+        "YouTube_public_watch_page_metadata"
+      ],
+      "UNCERTAINTY": [
+        "NO_FULL_AV",
+        "NO_VERIFIED_TRANSCRIPT",
+        "NO_SEGMENT_TIME"
+      ],
+      "RIGHTS": "citation only; no media copied"
+    },
+    {
+      "SOURCE": "https://www.youtube.com/watch?v=7Y0r4_JqVFQ",
+      "VERSION": "ULGLC PR88 metadata snapshot",
+      "TIMESTAMP": "2018-03-22T17:02:56-07:00",
+      "MODALITY": "PUBLIC_METADATA",
+      "CLAIM": "official catalogue episode 8",
+      "EVIDENCE": [
+        "creator_page_public_embed",
+        "YouTube_public_oEmbed",
+        "YouTube_public_watch_page_metadata"
+      ],
+      "UNCERTAINTY": [
+        "NO_FULL_AV",
+        "NO_VERIFIED_TRANSCRIPT",
+        "NO_SEGMENT_TIME"
+      ],
+      "RIGHTS": "citation only; no media copied"
+    },
+    {
+      "SOURCE": "https://www.youtube.com/watch?v=Bz4N49RB3JY",
+      "VERSION": "ULGLC PR88 metadata snapshot",
+      "TIMESTAMP": "2018-03-22T17:13:51-07:00",
+      "MODALITY": "PUBLIC_METADATA",
+      "CLAIM": "official catalogue episode 9",
+      "EVIDENCE": [
+        "creator_page_public_embed",
+        "YouTube_public_oEmbed",
+        "YouTube_public_watch_page_metadata"
+      ],
+      "UNCERTAINTY": [
+        "NO_FULL_AV",
+        "NO_VERIFIED_TRANSCRIPT",
+        "NO_SEGMENT_TIME"
+      ],
+      "RIGHTS": "citation only; no media copied"
+    },
+    {
+      "SOURCE": "https://www.youtube.com/watch?v=sBnNZskydPo",
+      "VERSION": "ULGLC PR88 metadata snapshot",
+      "TIMESTAMP": "2018-03-22T17:21:56-07:00",
+      "MODALITY": "PUBLIC_METADATA",
+      "CLAIM": "official catalogue episode 10",
+      "EVIDENCE": [
+        "creator_page_public_embed",
+        "YouTube_public_oEmbed",
+        "YouTube_public_watch_page_metadata"
+      ],
+      "UNCERTAINTY": [
+        "NO_FULL_AV",
+        "NO_VERIFIED_TRANSCRIPT",
+        "NO_SEGMENT_TIME"
+      ],
+      "RIGHTS": "citation only; no media copied"
+    },
+    {
+      "SOURCE": "https://www.youtube.com/watch?v=KOEjoxZbiSI",
+      "VERSION": "ULGLC PR88 metadata snapshot",
+      "TIMESTAMP": "2018-03-22T17:31:27-07:00",
+      "MODALITY": "PUBLIC_METADATA",
+      "CLAIM": "official catalogue episode 11",
+      "EVIDENCE": [
+        "creator_page_public_embed",
+        "YouTube_public_oEmbed",
+        "YouTube_public_watch_page_metadata"
+      ],
+      "UNCERTAINTY": [
+        "NO_FULL_AV",
+        "NO_VERIFIED_TRANSCRIPT",
+        "NO_SEGMENT_TIME"
+      ],
+      "RIGHTS": "citation only; no media copied"
+    },
+    {
+      "SOURCE": "https://www.youtube.com/watch?v=DIHX_SKLMOs",
+      "VERSION": "ULGLC PR88 metadata snapshot",
+      "TIMESTAMP": "2018-03-22T17:39:37-07:00",
+      "MODALITY": "PUBLIC_METADATA",
+      "CLAIM": "official catalogue episode 12",
+      "EVIDENCE": [
+        "creator_page_public_embed",
+        "YouTube_public_oEmbed",
+        "YouTube_public_watch_page_metadata"
+      ],
+      "UNCERTAINTY": [
+        "NO_FULL_AV",
+        "NO_VERIFIED_TRANSCRIPT",
+        "NO_SEGMENT_TIME"
+      ],
+      "RIGHTS": "citation only; no media copied"
+    },
+    {
+      "SOURCE": "https://www.youtube.com/watch?v=kgfWJ4pn1Uw",
+      "VERSION": "ULGLC PR88 metadata snapshot",
+      "TIMESTAMP": "2018-03-22T17:45:13-07:00",
+      "MODALITY": "PUBLIC_METADATA",
+      "CLAIM": "official catalogue episode 13",
+      "EVIDENCE": [
+        "creator_page_public_embed",
+        "YouTube_public_oEmbed",
+        "YouTube_public_watch_page_metadata"
+      ],
+      "UNCERTAINTY": [
+        "NO_FULL_AV",
+        "NO_VERIFIED_TRANSCRIPT",
+        "NO_SEGMENT_TIME"
+      ],
+      "RIGHTS": "citation only; no media copied"
+    },
+    {
+      "SOURCE": "https://www.youtube.com/watch?v=Imn1Z3zIXT4",
+      "VERSION": "ULGLC PR88 metadata snapshot",
+      "TIMESTAMP": "2011-05-02T09:24:29-07:00",
+      "MODALITY": "PUBLIC_METADATA",
+      "CLAIM": "official catalogue episode 14",
+      "EVIDENCE": [
+        "creator_page_public_embed",
+        "YouTube_public_oEmbed",
+        "YouTube_public_watch_page_metadata"
+      ],
+      "UNCERTAINTY": [
+        "NO_FULL_AV",
+        "NO_VERIFIED_TRANSCRIPT",
+        "NO_SEGMENT_TIME"
+      ],
+      "RIGHTS": "citation only; no media copied"
+    },
+    {
+      "SOURCE": "https://www.youtube.com/watch?v=oiSkrxINkHA",
+      "VERSION": "ULGLC PR88 metadata snapshot",
+      "TIMESTAMP": "2011-07-19T10:24:54-07:00",
+      "MODALITY": "PUBLIC_METADATA",
+      "CLAIM": "official catalogue episode 15",
+      "EVIDENCE": [
+        "creator_page_public_embed",
+        "YouTube_public_oEmbed",
+        "YouTube_public_watch_page_metadata"
+      ],
+      "UNCERTAINTY": [
+        "NO_FULL_AV",
+        "NO_VERIFIED_TRANSCRIPT",
+        "NO_SEGMENT_TIME"
+      ],
+      "RIGHTS": "citation only; no media copied"
+    },
+    {
+      "SOURCE": "https://www.youtube.com/watch?v=jVe0mRdjEQg",
+      "VERSION": "ULGLC PR88 metadata snapshot",
+      "TIMESTAMP": "2011-10-03T16:04:10-07:00",
+      "MODALITY": "PUBLIC_METADATA",
+      "CLAIM": "official catalogue episode 16",
+      "EVIDENCE": [
+        "creator_page_public_embed",
+        "YouTube_public_oEmbed",
+        "YouTube_public_watch_page_metadata"
+      ],
+      "UNCERTAINTY": [
+        "NO_FULL_AV",
+        "NO_VERIFIED_TRANSCRIPT",
+        "NO_SEGMENT_TIME"
+      ],
+      "RIGHTS": "citation only; no media copied"
+    },
+    {
+      "SOURCE": "https://www.youtube.com/watch?v=QWNSPUBrb-g",
+      "VERSION": "ULGLC PR88 metadata snapshot",
+      "TIMESTAMP": "2012-01-01T00:15:27-08:00",
+      "MODALITY": "PUBLIC_METADATA",
+      "CLAIM": "official catalogue episode 17",
+      "EVIDENCE": [
+        "creator_page_public_embed",
+        "YouTube_public_oEmbed",
+        "YouTube_public_watch_page_metadata"
+      ],
+      "UNCERTAINTY": [
+        "NO_FULL_AV",
+        "NO_VERIFIED_TRANSCRIPT",
+        "NO_SEGMENT_TIME"
+      ],
+      "RIGHTS": "citation only; no media copied"
+    },
+    {
+      "SOURCE": "https://www.youtube.com/watch?v=Ys-zRPjHMnw",
+      "VERSION": "ULGLC PR88 metadata snapshot",
+      "TIMESTAMP": "2011-12-31T13:48:48-08:00",
+      "MODALITY": "PUBLIC_METADATA",
+      "CLAIM": "official catalogue episode 18",
+      "EVIDENCE": [
+        "creator_page_public_embed",
+        "YouTube_public_oEmbed",
+        "YouTube_public_watch_page_metadata"
+      ],
+      "UNCERTAINTY": [
+        "NO_FULL_AV",
+        "NO_VERIFIED_TRANSCRIPT",
+        "NO_SEGMENT_TIME"
+      ],
+      "RIGHTS": "citation only; no media copied"
+    },
+    {
+      "SOURCE": "https://www.youtube.com/watch?v=iMcNnDNx63g",
+      "VERSION": "ULGLC PR88 metadata snapshot",
+      "TIMESTAMP": "2012-05-13T15:06:03-07:00",
+      "MODALITY": "PUBLIC_METADATA",
+      "CLAIM": "official catalogue episode 19",
+      "EVIDENCE": [
+        "creator_page_public_embed",
+        "YouTube_public_oEmbed",
+        "YouTube_public_watch_page_metadata"
+      ],
+      "UNCERTAINTY": [
+        "NO_FULL_AV",
+        "NO_VERIFIED_TRANSCRIPT",
+        "NO_SEGMENT_TIME"
+      ],
+      "RIGHTS": "citation only; no media copied"
+    },
+    {
+      "SOURCE": "https://www.youtube.com/watch?v=6XlzWa2RRHM",
+      "VERSION": "ULGLC PR88 metadata snapshot",
+      "TIMESTAMP": "2013-04-06T19:58:44-07:00",
+      "MODALITY": "PUBLIC_METADATA",
+      "CLAIM": "official catalogue episode 20",
+      "EVIDENCE": [
+        "creator_page_public_embed",
+        "YouTube_public_oEmbed",
+        "YouTube_public_watch_page_metadata"
+      ],
+      "UNCERTAINTY": [
+        "NO_FULL_AV",
+        "NO_VERIFIED_TRANSCRIPT",
+        "NO_SEGMENT_TIME"
+      ],
+      "RIGHTS": "citation only; no media copied"
+    },
+    {
+      "SOURCE": "https://www.youtube.com/watch?v=bfXwYCfJZag",
+      "VERSION": "ULGLC PR88 metadata snapshot",
+      "TIMESTAMP": "2013-12-29T16:00:18-08:00",
+      "MODALITY": "PUBLIC_METADATA",
+      "CLAIM": "official catalogue episode 21",
+      "EVIDENCE": [
+        "creator_page_public_embed",
+        "YouTube_public_oEmbed",
+        "YouTube_public_watch_page_metadata"
+      ],
+      "UNCERTAINTY": [
+        "NO_FULL_AV",
+        "NO_VERIFIED_TRANSCRIPT",
+        "NO_SEGMENT_TIME"
+      ],
+      "RIGHTS": "citation only; no media copied"
+    },
+    {
+      "SOURCE": "https://www.youtube.com/watch?v=GK6q4_CtRyM",
+      "VERSION": "ULGLC PR88 metadata snapshot",
+      "TIMESTAMP": "2017-09-13T01:32:52-07:00",
+      "MODALITY": "PUBLIC_METADATA",
+      "CLAIM": "official catalogue episode 22",
+      "EVIDENCE": [
+        "creator_page_public_embed",
+        "YouTube_public_oEmbed",
+        "YouTube_public_watch_page_metadata"
+      ],
+      "UNCERTAINTY": [
+        "NO_FULL_AV",
+        "NO_VERIFIED_TRANSCRIPT",
+        "NO_SEGMENT_TIME"
+      ],
+      "RIGHTS": "citation only; no media copied"
+    },
+    {
+      "SOURCE": "https://www.youtube.com/watch?v=aDjKd9f8ftI",
+      "VERSION": "ULGLC PR88 metadata snapshot",
+      "TIMESTAMP": "2018-07-03T20:45:21-07:00",
+      "MODALITY": "PUBLIC_METADATA",
+      "CLAIM": "official catalogue episode 23",
+      "EVIDENCE": [
+        "creator_page_public_embed",
+        "YouTube_public_oEmbed",
+        "YouTube_public_watch_page_metadata"
+      ],
+      "UNCERTAINTY": [
+        "NO_FULL_AV",
+        "NO_VERIFIED_TRANSCRIPT",
+        "NO_SEGMENT_TIME"
+      ],
+      "RIGHTS": "citation only; no media copied"
+    },
+    {
+      "SOURCE": "https://www.youtube.com/watch?v=xClCh2pvlf4",
+      "VERSION": "ULGLC PR88 metadata snapshot",
+      "TIMESTAMP": "2020-04-24T23:04:42-07:00",
+      "MODALITY": "PUBLIC_METADATA",
+      "CLAIM": "official catalogue episode 24",
+      "EVIDENCE": [
+        "creator_page_public_embed",
+        "YouTube_public_oEmbed",
+        "YouTube_public_watch_page_metadata"
+      ],
+      "UNCERTAINTY": [
+        "NO_FULL_AV",
+        "NO_VERIFIED_TRANSCRIPT",
+        "NO_SEGMENT_TIME"
+      ],
+      "RIGHTS": "citation only; no media copied"
+    },
+    {
+      "SOURCE": "https://www.youtube.com/watch?v=R4sWk2B_mg4",
+      "VERSION": "ULGLC PR88 metadata snapshot",
+      "TIMESTAMP": "2021-04-20T16:34:12-07:00",
+      "MODALITY": "PUBLIC_METADATA",
+      "CLAIM": "official catalogue episode 25",
+      "EVIDENCE": [
+        "creator_page_public_embed",
+        "YouTube_public_oEmbed",
+        "YouTube_public_watch_page_metadata"
+      ],
+      "UNCERTAINTY": [
+        "NO_FULL_AV",
+        "NO_VERIFIED_TRANSCRIPT",
+        "NO_SEGMENT_TIME"
+      ],
+      "RIGHTS": "citation only; no media copied"
+    },
+    {
+      "SOURCE": "https://www.youtube.com/watch?v=-0cxOPMq0Bg",
+      "VERSION": "ULGLC PR88 metadata snapshot",
+      "TIMESTAMP": "2024-07-22T12:22:19-07:00",
+      "MODALITY": "PUBLIC_METADATA",
+      "CLAIM": "official catalogue episode 26",
+      "EVIDENCE": [
+        "creator_page_public_embed",
+        "YouTube_public_oEmbed",
+        "YouTube_public_watch_page_metadata"
+      ],
+      "UNCERTAINTY": [
+        "NO_FULL_AV",
+        "NO_VERIFIED_TRANSCRIPT",
+        "NO_SEGMENT_TIME"
+      ],
+      "RIGHTS": "citation only; no media copied"
+    },
+    {
+      "SOURCE": "https://www.youtube.com/watch?v=bnCesHdZwis",
+      "VERSION": "ULGLC PR88 metadata snapshot",
+      "TIMESTAMP": "2026-05-28T10:39:57-07:00",
+      "MODALITY": "PUBLIC_METADATA",
+      "CLAIM": "official catalogue episode 27",
+      "EVIDENCE": [
+        "creator_page_public_embed",
+        "YouTube_public_oEmbed",
+        "YouTube_public_watch_page_metadata"
+      ],
+      "UNCERTAINTY": [
+        "NO_FULL_AV",
+        "NO_VERIFIED_TRANSCRIPT",
+        "NO_SEGMENT_TIME"
+      ],
+      "RIGHTS": "citation only; no media copied"
+    }
+  ],
+  "edges": [
+    [
+      "NON_COERCION",
+      "SDG-16.7",
+      "normative relationship; not causal evidence"
+    ],
+    [
+      "WATER_DISTRIBUTION",
+      "SDG-6.1",
+      "synthetic model alignment; no empirical result"
+    ],
+    [
+      "DISTRIBUTIONAL_EQUITY",
+      "SDG-10.2",
+      "normative relationship; not a common metric"
+    ],
+    [
+      "SERIES_TITLE_ETHICS",
+      "NON_COERCION",
+      "charitable reconstruction; no claim of creator intent"
+    ]
+  ]
+}
