@@ -1,0 +1,1 @@
+{"premises":["MajorityBenefit","SeriousUnmitigatedMinorityHarm",["implies","SeriousUnmitigatedMinorityHarm",["not","Admissible"]]],"conclusion":["not","Admissible"]}

@@ -1,0 +1,1 @@
+{"atoms":["CompassionNorm","PreferNonCoercion"],"schema":"upo-propositional-tree/1","sha256":"549ee24c722f6da2b93340d8f3da39d414e10fd8d1bde035d63468d2e4305420","status":"valid","tree":{"atom":"CompassionNorm","false":{"close":"premise","index":0},"true":{"atom":"PreferNonCoercion","false":{"close":"premise","index":1},"true":{"close":"conclusion"}}}}
