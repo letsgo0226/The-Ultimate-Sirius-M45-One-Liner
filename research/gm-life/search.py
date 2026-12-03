@@ -12,6 +12,11 @@ QUERIES.update({
     "combination": "(aging OR healthspan) AND (multicomponent OR factorial OR combined intervention) AND (nutrition OR lifestyle)",
     "clinical": "(aging OR healthspan) AND (mortality OR frailty OR physical function) AND (randomized controlled trial OR systematic review)"
 })
+QUERIES.update({
+    "formula": "(nutrition OR dietary supplement OR food) AND (healthy aging OR frailty OR physical function) AND (combination OR factorial)",
+    "recovery": "(nutrition OR dietary supplement) AND (resilience OR recovery OR homeostasis) AND (aging OR older adults)",
+    "negative": "(GlyNAC OR ergothioneine OR dietary supplement) AND (aging OR older adults) AND (adverse events OR no effect OR safety)"
+})
 BASE="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
 def request(endpoint, **params):
     time.sleep(.4)
@@ -57,6 +62,9 @@ def run():
     report["elmsc"]=json.loads(Path(__file__).with_name("elmsc.json").read_text())
     report["elmsc"]["status"]="?"
     report["elmsc"]["gaps"]=["infinite horizon unverified","safe feasible set not established","no validated whole-body model","candidate sufficiency not established"]
+    report["elac"]=json.loads(Path(__file__).with_name("elac.json").read_text())
+    report["elac"]["status"]="?"
+    report["elac"]["candidate_pmids"]=sorted(set(sum([report["queries"][k]["ids"] for k in ("formula","recovery","negative","combined")],[])))
     report["direct_comparison_candidates"]=report["queries"]["combined"]["ids"]
     report["status"]="manual_review_required"
     (out/"report.json").write_text(json.dumps(report,indent=2,ensure_ascii=False))
