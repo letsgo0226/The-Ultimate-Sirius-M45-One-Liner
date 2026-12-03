@@ -1,0 +1,39 @@
+{
+  "tests": [
+    "format and frame alignment; five non-silent stems",
+    "exact stem sum and instrumental difference",
+    "PCM non-clipping; EBU true-peak below zero",
+    "FLAC decoded PCM identical",
+    "MP3 decoded and compared",
+    "MIDI note and lyric events agree with score",
+    "byte-exact second render for PCM WAVs and MIDI",
+    "all 32 lead vowel central-window FFT pitch errors under 42 cents"
+  ],
+  "sample_rate_hz": 32000,
+  "frames": 809203,
+  "seconds": 25.287594,
+  "channels": 2,
+  "rms_dbfs": -14.712,
+  "peak_dbfs": -1.724,
+  "ffmpeg_true_peak_dbtp": -1.7,
+  "ffmpeg_integrated_lufs": -11.9,
+  "max_vowel_pitch_error_cents": 9.14,
+  "mp3_decoded_rms_error_dbfs": -48.216,
+  "lead_syllables": 32,
+  "harmony_notes": 10,
+  "files_sha256": {
+    "a_door_for_dawn.flac": "8cdc6df61d845e2a34bc4fdf84cb1df7143a75ef8c9143debd25c8458c25065c",
+    "a_door_for_dawn.mid": "3b59497293e1b8ad11928cee64ff01100c77e0f488c755242987adfb6276e6b5",
+    "a_door_for_dawn.mp3": "8886f12afc155b560758a44d5a527eb464a1d43c16bee8c0f4269b0d0a7d6e46",
+    "a_door_for_dawn.wav": "c915f890ee8a30840471f796af406545578e49262fcfd5d8c14314dcb8a4e7f1",
+    "a_door_for_dawn_instrumental.wav": "1f4188ea8afdcc1545cc9dbfe30c832a50846a8a50fb0010048bc7e4dc56f8ee",
+    "stems/bass.wav": "d66c2d1574591c515bfe3425bf1e5708cc71ba009aca5a13dac4b446216a1029",
+    "stems/drums.wav": "85641b23b5c651ef389cb5942897d9dfd36845fee50f19408676ceac5c2529e9",
+    "stems/harmony.wav": "e078cf1ed8031a30654a5bf5c14adf4252bbffc4c0ec74a812a31cb18f754572",
+    "stems/keys.wav": "50b99ac7814d73b8417b688a1c6bca2fe5faebdee97a40264cd9adeff8c0ec5e",
+    "stems/lead.wav": "ebf6e5849bc99900dfd2e7629786302b840b1a6ae0c59705a761a3c1a7c148d0"
+  },
+  "numpy": "2.3.5",
+  "python": "3.12.16",
+  "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers"
+}
