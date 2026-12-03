@@ -1,0 +1,216 @@
+{
+  "scheme": "emoc-finite-operator/1",
+  "profile": "default",
+  "caps": [
+    64,
+    1000,
+    128
+  ],
+  "weights": "bytes-only",
+  "alpha_beta": [
+    "0",
+    "0"
+  ],
+  "count": 15,
+  "evaluated": 15,
+  "rows": [
+    {
+      "id": "prime-sqrt/0",
+      "operator": "[\"prime-sqrt\",[1]]",
+      "score_sha256": "9024c8a5027ebb158edb270a23dbdf6d3bf4a32af0b310919eb54b0c5b95f685",
+      "E": "4/7",
+      "Q": "101/186",
+      "N": "1",
+      "L": 18,
+      "C": 386,
+      "M": 6
+    },
+    {
+      "id": "prime-sqrt/1",
+      "operator": "[\"prime-sqrt\",[3]]",
+      "score_sha256": "aad4a8be33a73acdf3995bffbab26129f27568905acb18fd38e5d1eb3cc51bd7",
+      "E": "15/28",
+      "Q": "179/372",
+      "N": "1",
+      "L": 18,
+      "C": 386,
+      "M": 6
+    },
+    {
+      "id": "prime-sqrt/2",
+      "operator": "[\"prime-sqrt\",[5]]",
+      "score_sha256": "452923d8dc535fa19688a1c24cf799fcb0534ce28e7d9731f8b180f309ab0f2f",
+      "E": "1/2",
+      "Q": "199/372",
+      "N": "1",
+      "L": 18,
+      "C": 386,
+      "M": 6
+    },
+    {
+      "id": "golden-rotation/0",
+      "operator": "[\"golden-rotation\",[1,0]]",
+      "score_sha256": "0d7e09191f08fcaf90af3e52705c190c4b9128f7c9ea2febb08b6540ca9f9c4f",
+      "E": "19/28",
+      "Q": "28/93",
+      "N": "1",
+      "L": 25,
+      "C": 389,
+      "M": 5
+    },
+    {
+      "id": "golden-rotation/1",
+      "operator": "[\"golden-rotation\",[2,1043]]",
+      "score_sha256": "efce2f200c6acc45e205f099da97fd60b9963436b89f26f53e6656e7e6c3e992",
+      "E": "17/28",
+      "Q": "191/372",
+      "N": "23/29",
+      "L": 28,
+      "C": 389,
+      "M": 5
+    },
+    {
+      "id": "golden-rotation/2",
+      "operator": "[\"golden-rotation\",[3,2137]]",
+      "score_sha256": "b199074580b876cb4a6071dc8fe5512d08186fc1cf55174be295479b9819d7e8",
+      "E": "19/28",
+      "Q": "215/372",
+      "N": "1",
+      "L": 28,
+      "C": 389,
+      "M": 5
+    },
+    {
+      "id": "complex-field/0",
+      "operator": "[\"complex-field\",[1,1,2]]",
+      "score_sha256": "d2a0ad7ea1e0f71581cb640e10d8c8687ca8154828d5b2d7852299514aae28e4",
+      "E": "1/4",
+      "Q": "61/93",
+      "N": "14/29",
+      "L": 25,
+      "C": 674,
+      "M": 7
+    },
+    {
+      "id": "complex-field/1",
+      "operator": "[\"complex-field\",[3,4,5]]",
+      "score_sha256": "cd36a5add413ba5ccc9bf02d4561d9697b3efec4d51ba08c01d2c846dc65508e",
+      "E": "1/2",
+      "Q": "191/372",
+      "N": "1",
+      "L": 25,
+      "C": 674,
+      "M": 7
+    },
+    {
+      "id": "complex-field/2",
+      "operator": "[\"complex-field\",[4,-3,5]]",
+      "score_sha256": "dafa07251b18f3cb8b57b9c950b0ef52ca03562d8e62bfff6e7ffcbe4758c5e3",
+      "E": "1/2",
+      "Q": "281/372",
+      "N": "1",
+      "L": 26,
+      "C": 674,
+      "M": 7
+    },
+    {
+      "id": "log-spiral/0",
+      "operator": "[\"log-spiral\",[17,16,1]]",
+      "score_sha256": "5b463749e19623263adfc2eab937b500b32b3581d9d695fdf4920dc9893b9c14",
+      "E": "4/7",
+      "Q": "49/93",
+      "N": "28/29",
+      "L": 24,
+      "C": 546,
+      "M": 7
+    },
+    {
+      "id": "log-spiral/1",
+      "operator": "[\"log-spiral\",[33,32,2]]",
+      "score_sha256": "f61f6f297d486cab016c95e49fda0537e77f5d0eea693d78351e42c91e6de10d",
+      "E": "5/7",
+      "Q": "19/93",
+      "N": "21/29",
+      "L": 24,
+      "C": 546,
+      "M": 7
+    },
+    {
+      "id": "log-spiral/2",
+      "operator": "[\"log-spiral\",[65,64,3]]",
+      "score_sha256": "0e4b0667d125f86e5356492e5dce3e042a73330c11ecc8951cf644365ff4686f",
+      "E": "4/7",
+      "Q": "58/93",
+      "N": "13/29",
+      "L": 24,
+      "C": 546,
+      "M": 7
+    },
+    {
+      "id": "recursive-grammar/0",
+      "operator": "[\"recursive-grammar\",[\"AB\",\"AAB\"]]",
+      "score_sha256": "0864649247ade3a3a655f2a77259e84e01f37e5e7ded834ff9dd6d3d307766bc",
+      "E": "4/7",
+      "Q": "143/372",
+      "N": "10/29",
+      "L": 34,
+      "C": 679,
+      "M": 104
+    },
+    {
+      "id": "recursive-grammar/1",
+      "operator": "[\"recursive-grammar\",[\"AB\",\"ABA\"]]",
+      "score_sha256": "c7dea5cd8d9c502bcc9342eb6ddbe183931178ff38132ee8a376206c669efa3a",
+      "E": "4/7",
+      "Q": "85/186",
+      "N": "10/29",
+      "L": 34,
+      "C": 679,
+      "M": 104
+    },
+    {
+      "id": "recursive-grammar/2",
+      "operator": "[\"recursive-grammar\",[\"BA\",\"ABB\"]]",
+      "score_sha256": "8d8232e7ec5db9d067da4f40e91fb5db8827ed98c3a377a3e992472b56dc7b36",
+      "E": "9/14",
+      "Q": "44/93",
+      "N": "18/29",
+      "L": 34,
+      "C": 587,
+      "M": 52
+    }
+  ],
+  "status": "optimal-within-grammar",
+  "frontier": [
+    "prime-sqrt/0",
+    "golden-rotation/0",
+    "golden-rotation/2",
+    "complex-field/0",
+    "complex-field/2",
+    "log-spiral/1",
+    "log-spiral/2"
+  ],
+  "upper_bound": "101/5859",
+  "candidate_value": "101/5859",
+  "delta": "0",
+  "objectives": {
+    "prime-sqrt/0": "101/5859",
+    "prime-sqrt/1": "895/62496",
+    "prime-sqrt/2": "199/13392",
+    "golden-rotation/0": "19/2325",
+    "golden-rotation/1": "74681/8457792",
+    "golden-rotation/2": "4085/291648",
+    "complex-field/0": "427/134850",
+    "complex-field/1": "191/18600",
+    "complex-field/2": "281/19344",
+    "log-spiral/0": "98/8091",
+    "log-spiral/1": "95/21576",
+    "log-spiral/2": "13/1953",
+    "recursive-grammar/0": "715/320943",
+    "recursive-grammar/1": "50/18879",
+    "recursive-grammar/2": "594/106981"
+  },
+  "maximizers": [
+    "prime-sqrt/0"
+  ]
+}

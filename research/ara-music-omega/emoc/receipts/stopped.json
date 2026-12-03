@@ -1,0 +1,75 @@
+{
+  "scheme": "emoc-finite-operator/1",
+  "profile": "default",
+  "caps": [
+    64,
+    1000,
+    128
+  ],
+  "weights": "balanced",
+  "alpha_beta": [
+    "1/16",
+    "1/16"
+  ],
+  "count": 15,
+  "evaluated": 5,
+  "rows": [
+    {
+      "id": "prime-sqrt/0",
+      "operator": "[\"prime-sqrt\",[1]]",
+      "score_sha256": "9024c8a5027ebb158edb270a23dbdf6d3bf4a32af0b310919eb54b0c5b95f685",
+      "E": "4/7",
+      "Q": "101/186",
+      "N": "1",
+      "L": 18,
+      "C": 386,
+      "M": 6
+    },
+    {
+      "id": "prime-sqrt/1",
+      "operator": "[\"prime-sqrt\",[3]]",
+      "score_sha256": "aad4a8be33a73acdf3995bffbab26129f27568905acb18fd38e5d1eb3cc51bd7",
+      "E": "15/28",
+      "Q": "179/372",
+      "N": "1",
+      "L": 18,
+      "C": 386,
+      "M": 6
+    },
+    {
+      "id": "prime-sqrt/2",
+      "operator": "[\"prime-sqrt\",[5]]",
+      "score_sha256": "452923d8dc535fa19688a1c24cf799fcb0534ce28e7d9731f8b180f309ab0f2f",
+      "E": "1/2",
+      "Q": "199/372",
+      "N": "1",
+      "L": 18,
+      "C": 386,
+      "M": 6
+    },
+    {
+      "id": "golden-rotation/0",
+      "operator": "[\"golden-rotation\",[1,0]]",
+      "score_sha256": "0d7e09191f08fcaf90af3e52705c190c4b9128f7c9ea2febb08b6540ca9f9c4f",
+      "E": "19/28",
+      "Q": "28/93",
+      "N": "1",
+      "L": 25,
+      "C": 389,
+      "M": 5
+    },
+    {
+      "id": "golden-rotation/1",
+      "operator": "[\"golden-rotation\",[2,1043]]",
+      "score_sha256": "efce2f200c6acc45e205f099da97fd60b9963436b89f26f53e6656e7e6c3e992",
+      "E": "17/28",
+      "Q": "191/372",
+      "N": "23/29",
+      "L": 28,
+      "C": 389,
+      "M": 5
+    }
+  ],
+  "status": "unknown",
+  "reason": "enumeration budget not complete"
+}
