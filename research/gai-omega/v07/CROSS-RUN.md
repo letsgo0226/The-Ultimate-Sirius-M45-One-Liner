@@ -1,0 +1,3 @@
+# Cross-run continuity design
+
+Use a reviewed immutable core and genesis anchor. A later independent run may retrieve a bounded public synthetic checkpoint by explicit producer run ID and artifact ID, verify producer repository, commit and workflow identity, then replay from genesis before accepting. Never execute artifact contents. Reject expired, oversized, malformed or mismatched records. A digest is not authentication. Automatic discovery and authenticated artifact download may require actions:read, which is outside the current explicit contents:read workflow scope; do not add it without authorization. A reviewed Git checkpoint remains the durable fallback. No schedule, deployment or write permission is enabled. The existing two-job CI is not cross-run continuity.
