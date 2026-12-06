@@ -1,0 +1,18 @@
+name: GAI Omega checkpoint anchor
+on:
+  pull_request:
+    paths:
+      - 'research/gai-omega/omega/**'
+      - '.github/workflows/gai-omega-anchor.yml'
+permissions:
+  contents: read
+jobs:
+  anchor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -c 'import json,hashlib; c=json.load(open("research/gai-omega/omega/checkpoint.json")); print("TIP="+hashlib.sha256(json.dumps(c[-1],sort_keys=True,separators=(",",":")).encode()).hexdigest())'
