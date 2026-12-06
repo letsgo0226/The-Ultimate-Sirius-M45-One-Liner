@@ -1,0 +1,22 @@
+name: GAI Omega v0.6 versioned memory
+on:
+  pull_request:
+    paths:
+      - 'research/gai-omega/v06/**'
+      - '.github/workflows/gai-omega-v06-memory.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          cd research/gai-omega/v06
+          sh gai.sh 10 | cmp - memory/step10.txt
+          sh gai.sh 10 "$(cat memory/step10.txt)" > resumed.txt
+          sh gai.sh 20 | cmp - resumed.txt
+          python3 hierarchy.py
