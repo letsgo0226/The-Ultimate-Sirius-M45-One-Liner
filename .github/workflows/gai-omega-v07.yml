@@ -1,0 +1,36 @@
+name: GAI Omega v0.7 anchored continuity
+on:
+  pull_request:
+    paths:
+      - 'research/gai-omega/v07/**'
+      - '.github/workflows/gai-omega-v07.yml'
+permissions:
+  contents: read
+jobs:
+  produce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 research/gai-omega/v07/replay.py produce checkpoint.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gai-v07-checkpoint
+          path: checkpoint.json
+          retention-days: 1
+  consume:
+    needs: produce
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: gai-v07-checkpoint
+      - run: |
+          python3 research/gai-omega/v06/verify_bundle.py
+          python3 research/gai-omega/v07/replay.py consume checkpoint.json
