@@ -1,0 +1,23 @@
+name: GAI Omega v1.2 historical quine
+on:
+  pull_request:
+    paths:
+      - 'research/gai-omega/v12/**'
+      - '.github/workflows/gai-omega-v12-quine.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: python3 research/gai-omega/v12/build_quine.py /tmp/historical_quine.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: historical-quine
+          path: /tmp/historical_quine.py
+          retention-days: 1
