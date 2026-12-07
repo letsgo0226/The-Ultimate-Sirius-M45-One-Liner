@@ -10,3 +10,6 @@ Git payload preservation pending chunk export. No independent signature, univers
 
 ## Git preservation
 17/17 CI passed at ac09e3d5f3a3870458d6449d310480319b29c0d7. Chunk run 47758241044: 54 ordered chunks, 218036 base64 characters, committed lossless payload at 11c28d71b77c917a911d6751fd292634d86ab70b. Reproduce without Git history using python3 research/cl-omega/omega/verify_preserved.py. New preserved-payload CI pending; do not claim its success until observed.
+
+## Final observed verification
+All 18 workflows succeeded at fe74425be06072d74dce4095c91a8ccd87253552 (10 CL, 8 GAI). Preserved payload run 47758364359 raw log: PASS: Git payload fixed SHA256, exact offline quine, CL and GAI replay. Research phase closed at this verified code revision; this report-only update is not itself a newly verified revision. Draft remains unmerged. No deployment or schedule.
