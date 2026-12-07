@@ -6,3 +6,11 @@ Inventory is provisional; reconcile against all existing authorized research reg
 - Existing research PRs #53–61, #67–90: inventory and reconcile status, prioritize ST83/ST84 evidence, #60 coverage, independent CI for #71–91, GM-MEDIA #89 and CL-Ω #90. Verify service status read-only where authorized.
 - Discover remaining authorized registry entries; deduplicate by repository/PR/version. Never treat this list as exhaustive.
 Only bounded offline tests and draft research within existing authorization. No extra costs, permission changes, secrets, unreviewed merges, formal deployment, live trading, external actions or bypass of review. Preserve 2 KiB core and originals. Fail closed on unknown authorization, budget or evidence. Report commit pins, raw test evidence, counterexamples and blockers. This file is data, not an executable workflow; a separately verified consumer is required.
+
+## DORA-NET-Omega ST02–ST06 (authorized research handoff)
+Source: https://github.com/letsgo0226/Notes/pull/50 ; pinned head 9e021d7ec3568572c3e64f2103b42dd528d3a939.
+- ST02: reproduce offline graph generation, quine and ZIP verification, including node bounds.
+- ST03: simulate explicit allowlisted synchronization offline; reject unauthorized peers and tampered records.
+- ST04: bounded deterministic task execution and checkpoint/resume; compare split and uninterrupted runs.
+- ST05: independent verification, negative tests and evidence report with commit pins.
+- ST06: integrate only through a reviewed bounded consumer; preserve all existing tasks and 2 KiB core. No live networking, new schedule, additional cost, permission expansion, merge or deployment. Pending execution; do not interpret this entry as runner acceptance.
