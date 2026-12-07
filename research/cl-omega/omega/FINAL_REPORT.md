@@ -7,3 +7,6 @@ Independent downloaded artifact verification: both hashes matched; ran historica
 15 scoped snapshots, 1275 entries, 92 unique blobs; nested GAI 53 snapshots, 1409 entries, 53 blobs. Counts overlap.
 Core 1210 bytes unchanged. Reproduce via python3 research/cl-omega/omega/export.py or extract verified artifact and run python3 historical_quine.py out; compare out/quine.py; run the three restored tests from out/195ab5132b7dde3799d67f6f457c7e75bde03809.
 Git payload preservation pending chunk export. No independent signature, universal halting proof, metaphysical proof, or permanent availability guarantee. No new paid service, permission expansion, schedule, merge or deployment.
+
+## Git preservation
+17/17 CI passed at ac09e3d5f3a3870458d6449d310480319b29c0d7. Chunk run 47758241044: 54 ordered chunks, 218036 base64 characters, committed lossless payload at 11c28d71b77c917a911d6751fd292634d86ab70b. Reproduce without Git history using python3 research/cl-omega/omega/verify_preserved.py. New preserved-payload CI pending; do not claim its success until observed.
