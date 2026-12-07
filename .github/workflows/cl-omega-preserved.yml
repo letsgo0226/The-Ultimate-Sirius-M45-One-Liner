@@ -1,0 +1,17 @@
+name: CL Omega preserved payload verification
+on:
+  pull_request:
+    paths:
+      - 'research/cl-omega/omega/**'
+      - '.github/workflows/cl-omega-preserved.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 research/cl-omega/omega/verify_preserved.py
