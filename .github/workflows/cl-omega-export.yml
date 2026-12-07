@@ -1,0 +1,23 @@
+name: CL Omega anchored quine export
+on:
+  pull_request:
+    paths:
+      - 'research/cl-omega/omega/**'
+      - '.github/workflows/cl-omega-export.yml'
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: python3 research/cl-omega/omega/export.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cl-historical-quine
+          path: research/cl-omega/omega/historical_quine.py
+          retention-days: 1
