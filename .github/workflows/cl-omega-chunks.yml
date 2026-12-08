@@ -1,0 +1,25 @@
+name: CL Omega versioned export chunks
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/cl-omega-chunks.yml'
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: python3 research/cl-omega/omega/export.py
+      - run: |
+          python3 - <<'PY'
+          import base64,zlib
+          from pathlib import Path
+          s=base64.b64encode(zlib.compress(Path('research/cl-omega/omega/historical_quine.py').read_bytes(),9)).decode()
+          for i in range(0,len(s),4096):print('CL_CHUNK:%06d:%s'%(i//4096,s[i:i+4096]))
+          print('CL_LENGTH='+str(len(s)))
+          PY
