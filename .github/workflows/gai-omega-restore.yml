@@ -1,0 +1,17 @@
+name: GAI Omega versioned quine recovery
+on:
+  pull_request:
+    paths:
+      - 'research/gai-omega/omega/**'
+      - '.github/workflows/gai-omega-restore.yml'
+permissions:
+  contents: read
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 research/gai-omega/omega/restore_quine.py

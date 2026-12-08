@@ -1,0 +1,10 @@
+{
+  "source_commit": "516b588193c0f31e48919d44a49c1f8a7ba2278b",
+  "run": 47616560710,
+  "artifact": 15973707391,
+  "zip_sha256": "db3d5238fb7bff37f1ca1f84cf8badbbc0c19251a431ef7658c2d28f7beb1715",
+  "quine_sha256": "047909f589f6069e1f421ee86cd4ffccf37bed5df0cfd885a3fd7fc6f6ecb395",
+  "manifest_sha256": "31f7b47fd5785d7d910f57ac26193829ecd99cd8dd6472a97b3a1c5cc6df928b",
+  "archive_sha256": "a65a83277d04155279330c7ee93f132af3909b390f6ecd95e4005fe54c36508f",
+  "scope": "53 scoped snapshots; locally replayed; not independently signed"
+}

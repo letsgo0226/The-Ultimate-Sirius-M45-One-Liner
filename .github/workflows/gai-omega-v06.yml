@@ -1,0 +1,19 @@
+name: GAI Omega v0.6 research
+on:
+  pull_request:
+    paths:
+      - 'research/gai-omega/v06/**'
+      - '.github/workflows/gai-omega-v06.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          python3 research/gai-omega/v06/verify.py > actual.json
+          diff -u research/gai-omega/v06/certificate.json actual.json

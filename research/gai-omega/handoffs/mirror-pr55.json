@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "status": "queued_not_executable",
+  "source": {
+    "repository": "letsgo0226/Notes",
+    "pr": 55,
+    "commit": "558a19dd81e53a7360ea29fb628f481ba570391c"
+  },
+  "tasks": [
+    {
+      "id": "ST12-ST36",
+      "goal": "reproduce prior tests, validate guarded TT, deterministic limits, remote SHA256"
+    },
+    {
+      "id": "ST37-ST46",
+      "goal": "TCC bounded encoding, consistency, completeness and counterexamples"
+    },
+    {
+      "id": "ST47-ST56",
+      "goal": "MTT open branches, mirror models, separate safety rejection, temporal and modal finite models"
+    },
+    {
+      "id": "historical",
+      "goal": "reconcile confirmed registries, provenance and offline GAI/UCF compatibility"
+    }
+  ],
+  "constraints": {
+    "execution_authorized": false,
+    "core_max_bytes": 2048,
+    "preserve_originals": true,
+    "extra_cost": false,
+    "new_schedule": false,
+    "permission_expansion": false,
+    "merge": false,
+    "deployment": false,
+    "physical_control": false,
+    "external_signal": false,
+    "private_transcripts": false
+  },
+  "blocker": "Existing consumer only verifies its own checkpoint; no verified cross-project task runner or budget evidence. Do not execute this manifest."
+}

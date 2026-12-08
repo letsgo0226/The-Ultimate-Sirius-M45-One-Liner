@@ -1,0 +1,1 @@
+Anchored bounded replay. Trust root: reviewed core SHA-256 and deterministic initial state. Two jobs transfer a one-day artifact within one workflow run; not cross-run persistence. No write permission, schedule or deployment. Artifact actions use mutable v4 tags pending review.

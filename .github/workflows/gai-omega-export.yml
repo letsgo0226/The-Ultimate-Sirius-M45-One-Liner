@@ -1,0 +1,28 @@
+name: GAI Omega versioned quine export
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/gai-omega-export.yml'
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: python3 research/gai-omega/v12/build_quine.py /tmp/historical_quine.py
+      - run: |
+          python3 - <<'PY'
+          import hashlib,json,base64,zlib
+          from pathlib import Path
+          b=Path('/tmp/historical_quine.py').read_bytes()
+          a=json.loads(Path('research/gai-omega/v12/ANCHOR.json').read_text())
+          assert hashlib.sha256(b).hexdigest()==a['quine_sha256']
+          s=base64.b64encode(zlib.compress(b,9)).decode()
+          for i in range(0,len(s),4096):print('QUINE_CHUNK:%06d:%s'%(i//4096,s[i:i+4096]))
+          print('PASS: anchored export',len(b),len(s))
+          PY

@@ -1,0 +1,2 @@
+# GAI-Omega v0.1
+Bounded research prototype. Run python3 research/gai-omega/verify.py. The two-state unary increment machine supports checkpoint/resume; the separate quine reproduces its own source. Horn closure is symbolic inference; mirror is rule normalization, not autonomous self-improvement. SHA-256 detects accidental corruption, not malicious rewriting. Checkpoints are local, not yet durable across runners. No universality, consciousness or permanent operation claimed. No paid API, deployment, schedule or automatic merge. Local tests passed; CI pending.
