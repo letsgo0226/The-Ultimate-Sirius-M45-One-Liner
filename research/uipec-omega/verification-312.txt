@@ -1,0 +1,2 @@
+1175 126b8c8295d7a9988858b113b1897c5fe0beb81a09c0292241a5c707de7a7b62 12 shell/locale byte-exact quines plus second generation
+PASS: 325 comparisons, 32 periodic-tail checks, 93 transfers, 112 kernels, 82 bisimulations, 10 invalid inputs (654 CLI cases), one rational-series check
