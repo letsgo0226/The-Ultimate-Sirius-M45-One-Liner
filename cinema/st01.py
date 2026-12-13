@@ -1,6 +1,6 @@
 """Yesterday / ST01. Render from scratch with Pillow, numpy and ffmpeg."""
 from math import sin,cos,pi
-import random, subprocess, wave, sys
+import random, subprocess, wave, sys, os, json, urllib.request
 from functools import lru_cache
 from PIL import Image, ImageDraw, ImageFont
 import numpy as np
@@ -26,6 +26,44 @@ def sky():
 bg=sky()
 r=random.Random(8)
 stars=[(r.randrange(W),r.randrange(720),r.random()*6) for _ in range(150)]
+lines=['Коли закінчиться війна?', 'When will the war end?',
+       'Напишімо разом, яким буде завтра.', 'Let’s write tomorrow together.']
+
+def parse_response(data):
+    import re
+    text=''.join(c['text'] for item in data['output'] for c in item.get('content',[])
+                 if c.get('type')=='output_text')
+    values=json.loads(text)
+    if not isinstance(values,list) or len(values)!=4:
+        raise ValueError("Expected two bilingual pairs")
+    for i,v in enumerate(values):
+        if not isinstance(v,str) or not re.fullmatch(r"[A-Za-zА-Яа-яІіЇїЄєҐґ’', .!?—-]{3,46}",v):
+            raise ValueError("Invalid caption")
+        if not re.search('[А-Яа-яІіЇїЄєҐґ]' if i%2==0 else '[a-zA-Z]',v):
+            raise ValueError("Check caption language")
+        if font([72,42,60,40][i],'Serif').getlength(v)>1300:
+            raise ValueError("Caption too wide")
+    return values
+
+def direct():
+    prompt=os.environ['THEME'].strip()
+    if not 0<len(prompt)<=240:raise ValueError("Theme length must be 1-240")
+    data=dict(model=os.environ['MODEL'],store=False,max_output_tokens=600,
+        instructions="Write an original short opening question and closing hope for a fictional Kyiv story about yesterday and peace. Output only a JSON array of 4 plain strings: Ukrainian question, English translation, Ukrainian hope, English translation. Maximum 26 letters per string. No quotes within strings. No lyrics.",
+        input=prompt)
+    req=urllib.request.Request('https://api.openai.com/v1/responses',json.dumps(data).encode(),
+        {'Content-Type':'application/json','Authorization':'Bearer '+os.environ['OPENAI_API_KEY']})
+    with urllib.request.urlopen(req,timeout=65) as res:
+        return parse_response(json.load(res))
+
+def captions():
+    times=[0,6,14,20,25,30]
+    for lang,rows in [('en',[lines[1],'Yesterday.','Whose yesterday?',lines[3],'Yesterday — The Day Before the War Ended']),
+                      ('uk',[lines[0],'Учора.','А чиє це «вчора»?',lines[2],'Вчора'])]:
+        with open(lang+'.srt','w',encoding='utf8') as f:
+            for i,row in enumerate(rows):
+                print(f'{i+1}\n00:00:{times[i]:02},000 --> 00:00:{times[i+1]:02},000\n{row}\n',file=f)
+
 def frame(t):
     im=bg.copy()
     d=ImageDraw.Draw(im)
@@ -71,8 +109,8 @@ def frame(t):
     if t<6:
         town(t*9)
         label(160,'К И Ї В     /     2 0 2 6',29,gold,f='Sans')
-        label(275,'Коли закінчиться війна?',72)
-        label(370,'When will the war end?',42)
+        label(275,lines[0],72)
+        label(370,lines[1],42)
         plane(-160+t*365,530+66*sin(t*1.4),110,.25*cos(t*1.4),.6+.33*sin(t*2))
     elif t<14:
         # Perspective drawer, moving toward the camera.
@@ -126,8 +164,8 @@ def frame(t):
     else:
         town((t-20)*6)
         if t<25:
-            label(214,'Напишімо разом, яким буде завтра.',60)
-            label(304,'Let’s write tomorrow together.',40,gold)
+            label(214,lines[2],60)
+            label(304,lines[3],40,gold)
             for i in range(7):
                 u=t-20-i*.28
                 plane(520*u-240,705-58*u+69*sin(i*3.5+u),109-i*9,-.14+.14*cos(u+i),.6+.25*sin(i+t))
@@ -163,6 +201,13 @@ def music():
         f.writeframes((mix*28000).astype('<i2').tobytes())
 
 if __name__=='__main__':
+    if '--direct' in sys.argv:
+        lines=direct()
+        with open('titles.json','w') as f:json.dump(lines,f)
+        sys.exit()
+    if '--titles' in sys.argv:
+        with open('titles.json') as f:lines=json.load(f)
+    captions()
     if 'preview' in sys.argv:
         sheet=Image.new('RGB',(960,810))
         for i,t in enumerate([2.8,8,12,18,22.8,27]):
