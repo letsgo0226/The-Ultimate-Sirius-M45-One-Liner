@@ -1,0 +1,56 @@
+name: Yesterday ST01
+on:
+  workflow_dispatch:
+    inputs:
+      director:
+        description: Use paid OpenAI API for two caption pairs
+        type: boolean
+        default: false
+      theme:
+        description: Theme sent to OpenAI only if enabled
+        type: string
+        default: A shared wish for peace
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install rendering tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core python3-pil python3-numpy
+      - name: Optional bilingual writing
+        if: inputs.director
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          MODEL: ${{ vars.OPENAI_MODEL }}
+          THEME: ${{ inputs.theme }}
+        run: |
+          test -n "$OPENAI_API_KEY" && test -n "$MODEL" || exit 1
+          /usr/bin/python3 cinema/st01.py --direct
+      - name: Render and verify trailer
+        run: |
+          opts=()
+          if [ -f titles.json ]; then opts+=(--titles); fi
+          /usr/bin/python3 cinema/st01.py preview "${opts[@]}"
+          /usr/bin/python3 cinema/st01.py "${opts[@]}"
+          /usr/bin/python3 cinema/verify_st01.py
+          sha256sum -c SHA256SUMS
+          ffmpeg -v error -xerror -i Yesterday.mp4 -map 0:v -map 0:a -f null -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Yesterday-ST01
+          path: |
+            Yesterday.mp4
+            preview.jpg
+            score.wav
+            en.srt
+            uk.srt
+            SHA256SUMS
+          retention-days: 3
+          if-no-files-found: error

@@ -1,0 +1,45 @@
+name: Yesterday 2112 - Jane Eyre cut
+on:
+  workflow_dispatch:
+    inputs:
+      feature:
+        type: boolean
+        description: Also render the 90-minute 720p music storybook
+        default: false
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    defaults:
+      run:
+        working-directory: cinema/feature
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install CPU renderer dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core fonts-noto-cjk python3-pil python3-numpy
+      - name: Check references and render
+        env:
+          FULL: ${{ inputs.feature }}
+        run: |
+          /usr/bin/python3 -m unittest test_motif
+          args=()
+          if [[ "$FULL" == true ]]; then args+=(--feature); fi
+          /usr/bin/python3 deliver.py "${args[@]}"
+          cd out
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jane-eyre-cut
+          path: |
+            cinema/feature/out/*.mp4
+            cinema/feature/out/frames.jpg
+            cinema/feature/out/links.json
+            cinema/feature/out/SHA256SUMS
+          retention-days: 3
+          if-no-files-found: error
