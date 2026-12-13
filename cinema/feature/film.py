@@ -103,9 +103,15 @@ def page(i):
             dot(640+94*sin(a),285+94*cos(a),4,c)
         a=i*pi/6
         line([(640,217),(640,285),(640+56*sin(a),285-56*cos(a))],gold,5)
+    if i in (38,67):
+        box(650,189,43,158,c)
+        poly([(650,347),(671,324),(693,347)],paper)
+        for j,ch in enumerate('一定' if i==38 else '同意'):
+            txt(671,231+j*43,ch,26)
+        txt(592,276,'簡愛',23,navy)
     return im
 
-icons='TCCMDMDMKM'+'BMBWAAMCCB'+'BWDABWWWBB'+'TTTMBTMCOK'+'DODWMKDBWT'+'MWBAKMCTOB'+'BBCMWTKAMW'+'ADWTMBCMWW'+'BAWOOTCDBM'
+icons='TCCMDMDMKM'+'BMBWAAMCCB'+'BWDABWWWBB'+'TTTMBTMCBK'+'DODWMKDBWT'+'MWBAKMCTOB'+'BBCMWTKBMW'+'ADWTMCCMWW'+'BAWOOTCDBM'
 def render(ch):
     name=f'part{ch+1:02}.mp4'
     cmd=f'ffmpeg -v error -y -f rawvideo -pix_fmt rgb24 -s 1280x720 -r 4 -i - -ss {ch*600} -t 600 -i suite.m4a -vf fps=24 -c:v libx264 -preset veryfast -threads 4 -crf 21 -g 240 -pix_fmt yuv420p -c:a aac -b:a 96k {name}'
