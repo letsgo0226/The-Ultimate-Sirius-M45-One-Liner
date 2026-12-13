@@ -152,7 +152,7 @@ def frame(t):
             s=20+1150*q**3
             x=960+sin(t+q*4)*s*.15
             d.ellipse((x-s,540-s*.68,x+s,540+s*.68),outline='#568995',width=1+int(q*3))
-        for i,year in enumerate(('2026','2156')):
+        for i,year in enumerate(('2026','2112')):
             x=960+(2*i-1)*(625-350*ease((t-14)/4))
             d.rounded_rectangle((x-202,377,x+202,685),18,milk)
             rect((x-202,397,x+202,457),['#b55542','#216775'][i])
