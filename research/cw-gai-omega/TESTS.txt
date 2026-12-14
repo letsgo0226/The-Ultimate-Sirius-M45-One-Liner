@@ -1,0 +1,5 @@
+PASS: 1740 checks; core=1221 bytes; sha256=4fca80f69d52a53b71c7f11a8e72dcdf675703d09f2ce5c9abdebc14c30eff7c
+PASS: 83 pinned baseline blobs rehashed
+PASS: versioned checkpoint, fixed tip, 30-step resume, 3 counterexamples
+PASS: 51 snapshot files, 53 reachable commits, 3 manifest counterexamples
+PASS: stored manifest, 1409 entries, 159 counterexamples
