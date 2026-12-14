@@ -1,0 +1,5 @@
+[
+ {"id":"resident-a","pin":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","task":"fixture","units":3,"deps":[]},
+ {"id":"resident-b","pin":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","task":"fixture","units":2,"deps":[]},
+ {"id":"resident-c","pin":"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc","task":"fixture","units":2,"deps":["resident-a","resident-b"]}
+]
