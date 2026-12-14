@@ -1,0 +1,50 @@
+test_artifact_rehashed_forgery (__main__.Tests.test_artifact_rehashed_forgery) ... ok
+test_budget_lifetime (__main__.Tests.test_budget_lifetime) ... ok
+test_budget_state (__main__.Tests.test_budget_state) ... ok
+test_cli_process_boundary_and_no_overwrite (__main__.Tests.test_cli_process_boundary_and_no_overwrite) ... ok
+test_declarative_extension (__main__.Tests.test_declarative_extension) ... ok
+test_dependency_cycle_or_forward_reference (__main__.Tests.test_dependency_cycle_or_forward_reference) ... ok
+test_distinct_model_results (__main__.Tests.test_distinct_model_results) ... ok
+test_exact_replay_for_each_split (__main__.Tests.test_exact_replay_for_each_split) ... ok
+test_oversized_and_duplicate (__main__.Tests.test_oversized_and_duplicate) ... ok
+test_registry_field_expansion_denied (__main__.Tests.test_registry_field_expansion_denied) ... ok
+test_registry_no_commands (__main__.Tests.test_registry_no_commands) ... ok
+test_retry_and_exhaust (__main__.Tests.test_retry_and_exhaust) ... ok
+test_valid_prefix_not_valid_pin (__main__.Tests.test_valid_prefix_not_valid_pin) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests
+
+OK
+test_bounds (test_model.Education.test_bounds) ... ok
+test_equal (test_model.Education.test_equal) ... ok
+test_fairness (test_model.Education.test_fairness) ... ok
+test_free_and_budget (test_model.Education.test_free_and_budget) ... ok
+test_mastery (test_model.Education.test_mastery) ... ok
+test_withdraw_appeal_stop (test_model.Education.test_withdraw_appeal_stop) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests
+
+OK
+test_adaptive (test_model.Tests.test_adaptive) ... ok
+test_bounds (test_model.Tests.test_bounds) ... ok
+test_fair (test_model.Tests.test_fair) ... ok
+test_incentives (test_model.Tests.test_incentives) ... ok
+test_lifelong (test_model.Tests.test_lifelong) ... ok
+test_no_convergence (test_model.Tests.test_no_convergence) ... ok
+test_stop (test_model.Tests.test_stop) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests
+
+OK
+OK
+PASS upstream blocks child after parent exhausts retries
+PASS upstream distinguishes exhaustion from success
+PASS cross-model counterexample: budget-only mapping would run blocked child
+PASS upstream log cannot be a CW checkpoint even with matching SHA
+PASS unknown stop authority is refused
+PASS different valid tips cannot be substituted
+PASS verified upstream eight-node artifact
+PASS DORA network topology is not a CW checkpoint
