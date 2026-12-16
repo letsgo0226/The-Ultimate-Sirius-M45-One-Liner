@@ -13,3 +13,9 @@ jobs:
           persist-credentials: false
       - run: sh verify.sh
         working-directory: finance
+      - name: Verify ST19 allocation and mock ledger
+        run: sh verify.sh
+        working-directory: finance/st19
+      - name: Verify ST29 robust decisions and independent replay
+        run: sh verify.sh
+        working-directory: finance/st29
