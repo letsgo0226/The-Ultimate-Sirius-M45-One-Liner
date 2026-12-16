@@ -28,3 +28,6 @@ jobs:
       - name: Verify ST59 signed offline kit and price model
         run: sh verify.sh
         working-directory: finance/st59
+      - name: Verify ST69 rotation, delivery and cohort certificate
+        run: sh verify.sh
+        working-directory: finance/st69

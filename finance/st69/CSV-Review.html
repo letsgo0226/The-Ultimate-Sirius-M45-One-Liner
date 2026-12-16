@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>CSV Review · 59</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f1;color:#123637;font:16px/1.6 system-ui,sans-serif}main{max-width:920px;margin:4vh auto;padding:20px}nav,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav strong{letter-spacing:2px}small{color:#466665}header{padding:36px 0 20px}h1{font-size:clamp(28px,5vw,46px);margin:0;letter-spacing:-1px}p{margin:8px 0}button{border:1px solid #a8beb5;background:white;color:inherit;padding:9px 16px;border-radius:8px;font:inherit;cursor:pointer}button:hover{border-color:#087660}button:disabled{opacity:.45;cursor:default}section{padding:22px;background:white;border:1px solid #d4dfd8;border-radius:16px;margin:14px 0}.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px}label{min-width:0;background:#eff6f1;padding:16px;border-radius:10px;font-weight:600}code{display:block;font-size:14px;color:#416863}input{margin-top:18px;width:100%;font:14px system-ui}input::file-selector-button{padding:8px;border:0;background:#d2e7db;border-radius:5px;margin-right:8px}.bar{margin-top:16px}#save{background:#075d53;color:white}table{border-collapse:collapse;width:100%;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:10px 6px;border-bottom:1px solid #e1e7e2}td:first-child,th:first-child{text-align:left}.scroll{overflow:auto;max-height:42vh}#status{font-size:19px;font-weight:600;margin-bottom:14px}.bad{color:#983b13}footer{font-size:14px;color:#466665}
+</style>
+<main>
+<nav><strong>CSV REVIEW <small> / 59</small></strong><button id="lang">English</button></nav>
+<header><h1 data-z="核對明細與彙總" data-e="Check totals against detail"></h1><p data-z="所有資料只在此裝置處理。選取兩個 CSV 檔後自動核對。" data-e="Files stay on this device. Choose two CSVs to run the check."></p></header>
+<section><div class="pair">
+<label><span data-z="01　逐筆明細" data-e="01　Details"></span><code>id,group,cents</code><input type="file" id="rows" accept=".csv"></label>
+<label><span data-z="02　申報彙總" data-e="02　Claims"></span><code>group,cents</code><input type="file" id="claims" accept=".csv"></label></div>
+<div class="bar"><button id="demo" data-z="試用範例" data-e="Try example"></button><button id="reset" data-z="清除" data-e="Clear"></button><button disabled id="save" data-z="下載核對結果 JSON" data-e="Save JSON receipt"></button></div></section>
+<section><div id="status" role="status"></div><div class="scroll"><table hidden id="table"><thead><tr><th data-z="群組" data-e="Group"></th><th data-z="計算值" data-e="Calculated"></th><th data-z="申報值" data-e="Claimed"></th></tr></thead><tbody id="body"></tbody></table></div><small data-z="僅列差異。金額單位為分，「—」代表缺少該組。" data-e="Differences only. Values in cents. A dash means a missing group."></small></section>
+<footer data-z="每檔最多 5,000 筆、250,000 位元組。代碼限大寫英文字母開頭，可含數字、底線及連字號，最長 24 字元。金額為整數。請使用匿名資料。" data-e="Up to 5,000 rows and 250,000 bytes per file. Use anonymous codes of up to 24 characters starting with A–Z, followed by capitals, digits, underscores or hyphens. Use integer cents."></footer></main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id), fields=[$('rows'),$('claims')],enc=new TextEncoder()
+let english=false,version=0,example=false,receipt=null
+const tr=(z,e)=>english?e:z
+function fail(i,line,z,e){throw new Error((i?'claims.csv':'rows.csv')+' · '+tr('第 '+line+' 行','line '+line)+' · '+tr(z,e))}
+function parse(bytes,i){
+ if(bytes.length>250000)fail(i,1,'超過大小限制','File too large')
+ let raw=new TextDecoder('utf-8',{fatal:true}).decode(bytes).replace(/\r\n/g,'\n')
+ let lines=raw.split('\n')
+ if(lines[lines.length-1]==='')lines.pop()
+ const header=i?'group,cents':'id,group,cents'
+ if(lines[0]!==header)fail(i,1,'欄名應為 '+header,'Expected '+header)
+ if(lines.length<2||lines.length>5001)fail(i,2,'請提供 1 至 5000 筆','Provide 1–5000 records')
+ const seen=new Set(),values=new Map()
+ lines.slice(1).forEach((row,index)=>{
+  let cols=row.split(','),n=index+2,val=cols.pop()
+  if(cols.length!==2-i||cols.some(k=>!/^[A-Z][A-Z0-9_-]{0,23}$/.test(k)))fail(i,n,'請檢查欄數與代碼','Check column count and identifiers')
+  if(!/^(0|-?[1-9][0-9]{0,9})$/.test(val))fail(i,n,'請填入最多十位的整數分值，不加前導零','Use integer cents, up to 10 digits without leading zeroes')
+  if(seen.has(cols[0]))fail(i,n,'識別碼重複','Duplicate identifier')
+  seen.add(cols[0]);let group=cols[cols.length-1]
+  values.set(group,(values.get(group)||0)+Number(val))
+ })
+ return [values,seen.size]
+}
+async function hash(b){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),v=>v.toString(16).padStart(2,'0')).join('')}
+async function run(){
+ let token=++version
+ receipt=null;$('save').disabled=true;$('body').replaceChildren();$('table').hidden=true
+ const s=$('status');s.className=''
+ if(!example&&fields.some(x=>!x.files.length)){s.textContent=tr('等待兩個檔案','Waiting for both files');return}
+ s.textContent=tr('核對中…','Checking…')
+ try{
+ if(!globalThis.crypto?.subtle)throw new Error(tr('此瀏覽器無法使用 SHA-256，請改用本機新版瀏覽器','SHA-256 unavailable. Use a modern local browser.'))
+ const files=fields.map(x=>x.files[0])
+ if(!example)files.forEach((f,i)=>{if(f.size>250000)fail(i,1,'檔案過大','File too large')})
+ let data=example?['id,group,cents\nA1,ALPHA,900\nA2,ALPHA,-200\nB1,BETA,450\nB2,BETA,550\nC1,GAMMA,150\n','group,cents\nALPHA,700\nBETA,1100\nDELTA,50\n'].map(x=>enc.encode(x)):await Promise.all(files.map(async f=>new Uint8Array(await f.arrayBuffer())))
+ const [a,count]=parse(data[0],0),[b]=parse(data[1],1),digests=await Promise.all(data.map(hash))
+ if(token!==version)return
+ const diff={},frag=document.createDocumentFragment()
+ for(let k of [...new Set([...a.keys(),...b.keys()])].sort()){
+  if(a.get(k)===b.get(k))continue
+  diff[k]=[a.get(k)??null,b.get(k)??null]
+  const row=document.createElement('tr')
+  for(let v of [k,...diff[k]]){let cell=document.createElement('td');cell.textContent=v??'—';row.append(cell)}
+  frag.append(row)
+ }
+ const n=Object.keys(diff).length
+ $('body').append(frag);$('table').hidden=!n
+ s.textContent=(example?tr('範例 · ','Demo · '):'')+tr(count+' 筆明細，'+n+' 組差異',count+' detail rows · '+n+' differences')
+ receipt=JSON.stringify({exceptions:diff,rows:count,sha256:digests,totals:Object.fromEntries([...a].sort(([x],[y])=>x<y?-1:1))}).replace(/:/g,': ').replace(/,/g,', ')+'\n'
+ $('save').disabled=false
+ }catch(e){if(token===version){s.className='bad';s.textContent=e.message.startsWith('rows.csv')||e.message.startsWith('claims.csv')||e.message.includes('SHA-256')?e.message:tr('無法讀取，請檢查 UTF-8 編碼與檔案權限','Cannot read. Check UTF-8 encoding and file access.')}}
+}
+function labels(){document.documentElement.lang=english?'en':'zh-Hant';$('lang').textContent=tr('English','繁體中文');document.querySelectorAll('[data-z]').forEach(el=>el.textContent=tr(el.dataset.z,el.dataset.e));run()}
+$('lang').onclick=()=>{english=!english;labels()}
+fields.forEach(x=>x.onchange=()=>{example=false;run()})
+function clearAll(flag){fields.forEach(x=>x.value='');example=flag;run()}
+$('reset').onclick=()=>clearAll(false);$('demo').onclick=()=>clearAll(true)
+$('save').onclick=()=>{if(!receipt)return;let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([receipt],{type:'application/json'}));a.download='receipt.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+labels()
+</script></html>
