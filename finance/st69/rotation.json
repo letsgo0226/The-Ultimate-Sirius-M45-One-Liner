@@ -1,0 +1,28 @@
+[
+  {
+    "root": "5f3gYG5ozarT6zo77OaBknfLuUF1AjGsjJ3CIUlwvx0=",
+    "policy": {
+      "epoch": 1,
+      "key": "YL7dzr3+r5Pa8EnVZyLkoJWrL42/YiG8pCH+FEo/gMc=",
+      "start": "2026-12-01",
+      "end": "2027-01-01",
+      "revoked": []
+    },
+    "authorization": "ZvzAaMVGUxJHSSIzFGNyoAhYomiebfwtW5hxgI4ii7XpZpUza6Qu0jHzI3cjU4bUkMdLcqEFDiKp34vQjonBDw==",
+    "signature": "0e/O+gp8J4iociP88p7dNUqu5/SMrfp8vTvKCxFssfiHs1v6S1eCnBFOsEMnxlzo1LSJKwutnF836OkmyOB6Cw=="
+  },
+  {
+    "root": "5f3gYG5ozarT6zo77OaBknfLuUF1AjGsjJ3CIUlwvx0=",
+    "policy": {
+      "epoch": 2,
+      "key": "jxrQojqN8OAIPlJ90dEOhsoW1YZ4LSGJC0W0lW+3P0k=",
+      "start": "2026-12-16",
+      "end": "2027-03-16",
+      "revoked": [
+        "YL7dzr3+r5Pa8EnVZyLkoJWrL42/YiG8pCH+FEo/gMc="
+      ]
+    },
+    "authorization": "WAxrBnW6n0mrvWbgXu/UKKI50zKLO2vmlFhQYzizkuSkcdS+eg0wETaBHpotln7bz2ltO0pLAfCpqCTNzgXsBw==",
+    "signature": "V6nQA87pITERWqACB2vh76PgooixbQ5tSYPSftQdcaa74gKLO/BJW3IU1F89DnKDjYMGcYiv7pDmIm9mW0ZhAw=="
+  }
+]
