@@ -19,3 +19,6 @@ jobs:
       - name: Verify ST29 robust decisions and independent replay
         run: sh verify.sh
         working-directory: finance/st29
+      - name: Verify ST39 reserve and CSV receipts
+        run: sh verify.sh
+        working-directory: finance/st39

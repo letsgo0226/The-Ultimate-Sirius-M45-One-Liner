@@ -1,0 +1,1 @@
+{"exceptions": {"BETA": [1000, 1100], "DELTA": [null, 50], "GAMMA": [150, null]}, "rows": 5, "sha256": ["e6bb0d131354de976138ec9ce52ce737e7e753a8960d743f51967402e6969b41", "7ab75175a077b8cf836eb7d7b3e3d8c8dab5715c5318e37f88a468c9e8dd4f7b"], "totals": {"ALPHA": 700, "BETA": 1000, "GAMMA": 150}}
