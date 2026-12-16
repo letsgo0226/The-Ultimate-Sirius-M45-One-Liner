@@ -22,3 +22,6 @@ jobs:
       - name: Verify ST39 reserve and CSV receipts
         run: sh verify.sh
         working-directory: finance/st39
+      - name: Verify ST49 offline delivery and reserve stress
+        run: sh verify.sh
+        working-directory: finance/st49
