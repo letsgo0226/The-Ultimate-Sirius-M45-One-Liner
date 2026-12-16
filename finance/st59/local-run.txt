@@ -1,0 +1,283 @@
+history/GM-FINANCE-ST00.zip: OK
+history/GM-FINANCE-ST01.zip: OK
+history/core.sh: OK
+build.py: OK
+payload.py: OK
+study.py: OK
+tests.py: OK
+core.sh: OK
+verify.sh: OK
+months.csv: OK
+results.csv: OK
+README.md: OK
+report.md: OK
+6 market fixtures, 10 malformed markets, 14 ledger cases, 4 CLI and codec checks passed
+history/GM-FINANCE-ST00.zip: OK
+history/GM-FINANCE-ST01.zip: OK
+history/core.sh: OK
+build.py: OK
+payload.py: OK
+study.py: OK
+tests.py: OK
+core.sh: OK
+verify.sh: OK
+months.csv: OK
+results.csv: OK
+README.md: OK
+report.md: OK
+audit.py: OK
+build.py: OK
+checks.py: OK
+service.py: OK
+simulate.py: OK
+core.sh: OK
+verify.sh: OK
+README.md: OK
+report.md: OK
+certificate.json: OK
+6 market fixtures, 10 malformed markets, 14 ledger cases, 4 CLI and codec checks passed
+[[0, 0], [0, 0], [2, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0]]
+{'risk-0': [-107, 878], 'risk-10': [-116, 877], 'risk-30': [-136, 876], 'half-0': [-1729, 3549], 'half-10': [-1915, 3614], 'half-30': [-2275, 3741], 'btc-0': [-1646, 3025], 'btc-10': [-1834, 3082], 'btc-30': [-2197, 3193], 'eth-0': [-2021, 4159], 'eth-10': [-2200, 4215], 'eth-30': [-2545, 4325], 'cash-0': [0, 0], 'cash-10': [0, 0], 'cash-30': [0, 0]}
+Verified 115 training scores, 23 choices, 15 paths, 10485 daily marks
+PASS 15 ledger/gate, 4 tamper, 35 selector, 2 synthetic paths. Crash [2, 1] [-4506, 4506]
+audit.py: OK
+build.py: OK
+checks.py: OK
+service.py: OK
+simulate.py: OK
+core.sh: OK
+verify.sh: OK
+README.md: OK
+report.md: OK
+certificate.json: OK
+audit.py: OK
+build.py: OK
+check.py: OK
+replay.py: OK
+service.py: OK
+core.sh: OK
+verify.sh: OK
+certificate.json: OK
+README.md: OK
+report.md: OK
+0-1500 0 [[0, 0], [0, 0], [0, 0]]
+0-5000 14 [[-1915, 3031], [-2026, 3074], [-2242, 3159]]
+0-7500 14 [[-2647, 3479], [-2770, 3531], [-3010, 3633]]
+4000-3500 15 [[-1625, 2929], [-1748, 2962], [-1989, 3027]]
+92 decisions and 8388 daily marks verified
+6 market fixtures, 10 malformed markets, 14 ledger cases, 4 CLI and codec checks passed
+PASS 15 ledger/gate, 4 tamper, 35 selector, 2 synthetic paths. Crash [2, 1] [-4506, 4506]
+ST29 selector, negative inputs, five mutations, stress and service checks passed
+audit.py: OK
+build.py: OK
+check.py: OK
+replay.py: OK
+service.py: OK
+core.sh: OK
+verify.sh: OK
+certificate.json: OK
+README.md: OK
+report.md: OK
+README.md: OK
+core.sh: OK
+verify.sh: OK
+audit.py: OK
+build.py: OK
+customer_check.py: OK
+economics.py: OK
+product.py: OK
+replay.py: OK
+tests.py: OK
+claims.csv: OK
+corrected.csv: OK
+economics.csv: OK
+rows.csv: OK
+certificate.json: OK
+clean.json: OK
+findings.json: OK
+CSV-review.zip: OK
+local-run.txt: OK
+0 ['2026-11', 8, 0, 0, 962495232, 1031876893] 15 0.0692557653774305
+10 ['2026-11', 8, 0, 0, 952996948, 1029822708] 14 0.07460095743004336
+30 ['2026-11', 9, 0, 0, 963682250, 1025543903] 13 0.06032082372976677
+69 monthly states verified
+0-1500 0 [[0, 0], [0, 0], [0, 0]]
+0-5000 14 [[-1915, 3031], [-2026, 3074], [-2242, 3159]]
+0-7500 14 [[-2647, 3479], [-2770, 3531], [-3010, 3633]]
+4000-3500 15 [[-1625, 2929], [-1748, 2962], [-1989, 3027]]
+92 decisions and 8388 daily marks verified
+6 market fixtures, 10 malformed markets, 14 ledger cases, 4 CLI and codec checks passed
+PASS 15 ledger/gate, 4 tamper, 35 selector, 2 synthetic paths. Crash [2, 1] [-4506, 4506]
+ST29 selector, negative inputs, five mutations, stress and service checks passed
+19050 feasible pairs; 4096 six-month paths. Fixed 15%, cash impairment and intramonth-peak counterexamples confirmed
+PASS historical paths, malformed inputs, certificate mutations and product checks
+Receipt verified. Discrepancies: 3
+Receipt verified. Discrepancies: 0
+README.md: OK
+core.sh: OK
+verify.sh: OK
+audit.py: OK
+build.py: OK
+customer_check.py: OK
+economics.py: OK
+product.py: OK
+replay.py: OK
+tests.py: OK
+claims.csv: OK
+corrected.csv: OK
+economics.csv: OK
+rows.csv: OK
+certificate.json: OK
+clean.json: OK
+findings.json: OK
+CSV-review.zip: OK
+local-run.txt: OK
+core.sh: OK
+verify.sh: OK
+build.py: OK
+customer_check.py: OK
+delivery.py: OK
+kit_tests.py: OK
+model.py: OK
+pack.py: OK
+product.py: OK
+regression.py: OK
+validate.py: OK
+CSV-Review-ST49.zip: OK
+sample.zip: OK
+claims.csv: OK
+corrected.csv: OK
+lengths.csv: OK
+rows.csv: OK
+evidence.json: OK
+README.md: OK
+START.md: OK
+local-run.txt: OK
+best 1998 mask 63
+0 ['2026-11', 8, 0, 0, 962495232, 1031876893] 15 0.0692557653774305
+10 ['2026-11', 8, 0, 0, 952996948, 1029822708] 14 0.07460095743004336
+30 ['2026-11', 9, 0, 0, 963682250, 1025543903] 13 0.06032082372976677
+69 monthly states verified
+0-1500 0 [[0, 0], [0, 0], [0, 0]]
+0-5000 14 [[-1915, 3031], [-2026, 3074], [-2242, 3159]]
+0-7500 14 [[-2647, 3479], [-2770, 3531], [-3010, 3633]]
+4000-3500 15 [[-1625, 2929], [-1748, 2962], [-1989, 3027]]
+92 decisions and 8388 daily marks verified
+6 market fixtures, 10 malformed markets, 14 ledger cases, 4 CLI and codec checks passed
+PASS 15 ledger/gate, 4 tamper, 35 selector, 2 synthetic paths. Crash [2, 1] [-4506, 4506]
+ST29 selector, negative inputs, five mutations, stress and service checks passed
+19050 feasible pairs; 4096 six-month paths. Fixed 15%, cash impairment and intramonth-peak counterexamples confirmed
+PASS historical paths, malformed inputs, certificate mutations and product checks
+Exact source replay for 64 variants. CLI differentials 85
+ST39 paths match; historical nested fixtures passed
+{'paths': 46656, 'breaches': 39193, 'minimum_bp': 8000, 'first': [(0, 0, 0, 0, 0, 0), 1, 8415, 10000]} {'paths': 46656, 'breaches': 0, 'minimum_bp': 8500, 'first': None}
+Independent state counts, 108 margin cases and 4 mutations passed
+core.sh: OK
+verify.sh: OK
+build.py: OK
+customer_check.py: OK
+delivery.py: OK
+kit_tests.py: OK
+model.py: OK
+pack.py: OK
+product.py: OK
+regression.py: OK
+validate.py: OK
+CSV-Review-ST49.zip: OK
+sample.zip: OK
+claims.csv: OK
+corrected.csv: OK
+lengths.csv: OK
+rows.csv: OK
+evidence.json: OK
+README.md: OK
+START.md: OK
+local-run.txt: OK
+START.md: OK
+product.py: OK
+customer_check.py: OK
+delivery.py: OK
+kit_tests.py: OK
+rows.csv: OK
+claims.csv: OK
+corrected.csv: OK
+sample.zip: OK
+PASS linux 3.12.16 offline delivery checks
+All local steps passed 67.1
+browser_test.py: OK
+build.py: OK
+customer_check.py: OK
+economics.py: OK
+independent.py: OK
+pack.py: OK
+regression.py: OK
+core.sh: OK
+verify.sh: OK
+claims.csv: OK
+corrected.csv: OK
+rows.csv: OK
+pricing.json: OK
+CSV-Review-ST59.zip: OK
+release.pub: OK
+release.sig: OK
+test_ui.mjs: OK
+START.md: OK
+CSV-Review.html: OK
+Signature Verified Successfully
+START.md: OK
+CSV-Review.html: OK
+rows.csv: OK
+claims.csv: OK
+corrected.csv: OK
+customer_check.py: OK
+Node DOM adapter passed: two languages, eight independent SQLite comparisons and sixteen rejected inputs
+PASS altered ZIP rejected; extracted files verified
+0 ['2026-11', 8, 0, 0, 962495232, 1031876893] 15 0.0692557653774305
+10 ['2026-11', 8, 0, 0, 952996948, 1029822708] 14 0.07460095743004336
+30 ['2026-11', 9, 0, 0, 963682250, 1025543903] 13 0.06032082372976677
+69 monthly states verified
+0-1500 0 [[0, 0], [0, 0], [0, 0]]
+0-5000 14 [[-1915, 3031], [-2026, 3074], [-2242, 3159]]
+0-7500 14 [[-2647, 3479], [-2770, 3531], [-3010, 3633]]
+4000-3500 15 [[-1625, 2929], [-1748, 2962], [-1989, 3027]]
+92 decisions and 8388 daily marks verified
+6 market fixtures, 10 malformed markets, 14 ledger cases, 4 CLI and codec checks passed
+PASS 15 ledger/gate, 4 tamper, 35 selector, 2 synthetic paths. Crash [2, 1] [-4506, 4506]
+ST29 selector, negative inputs, five mutations, stress and service checks passed
+19050 feasible pairs; 4096 six-month paths. Fixed 15%, cash impairment and intramonth-peak counterexamples confirmed
+PASS historical paths, malformed inputs, certificate mutations and product checks
+CLI differentials 85
+ST39 paths match; historical nested fixtures passed
+Hash mode and size rejection passed
+0/0/0 [1500, 6580, 1500]
+0/0/1 [900, 5400, 900]
+0/200/0 [1500, 5380, 1500]
+0/200/1 [1500, 3880, 1500]
+15/0/0 [1500, 4780, 1500]
+15/0/1 [1500, 3280, 1500]
+15/200/0 [1500, 3580, 1500]
+15/200/1 [1500, 2080, 1500]
+30/0/0 [1500, 2980, 1500]
+30/0/1 [1500, 1480, 1500]
+30/200/0 [1500, 1780, 1500]
+30/200/1 [1500, 280, 1500]
+PASS 108 independent margins, 12 maximin decisions, 2 mutations
+browser_test.py: OK
+build.py: OK
+customer_check.py: OK
+economics.py: OK
+independent.py: OK
+pack.py: OK
+regression.py: OK
+core.sh: OK
+verify.sh: OK
+claims.csv: OK
+corrected.csv: OK
+rows.csv: OK
+pricing.json: OK
+CSV-Review-ST59.zip: OK
+release.pub: OK
+release.sig: OK
+test_ui.mjs: OK
+START.md: OK
+CSV-Review.html: OK

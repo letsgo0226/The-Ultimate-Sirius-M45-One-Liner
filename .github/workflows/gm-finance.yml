@@ -25,3 +25,6 @@ jobs:
       - name: Verify ST49 offline delivery and reserve stress
         run: sh verify.sh
         working-directory: finance/st49
+      - name: Verify ST59 signed offline kit and price model
+        run: sh verify.sh
+        working-directory: finance/st59
